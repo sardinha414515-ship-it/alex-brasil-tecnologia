@@ -62,6 +62,11 @@
   .oculto{display:none!important}
   footer{text-align:center;color:var(--muted);margin-top:28px;font-size:.92rem}
   a{color:var(--gold2)}
+  .chat{background:rgba(8,19,12,.6);border:1px solid var(--line);border-radius:16px;
+    padding:14px;margin-top:10px;max-height:340px;overflow:auto}
+  .balao{max-width:88%;padding:11px 14px;border-radius:16px;margin:8px 0;white-space:pre-line}
+  .balao.bot{background:rgba(47,191,113,.16);border:1px solid var(--line)}
+  .balao.eu{background:rgba(244,197,66,.16);border:1px solid var(--line);margin-left:auto}
 </style>
 </head>
 <body>
@@ -78,7 +83,7 @@
     <h2>Como funciona</h2>
     <div class="passos">
       <div class="passo"><b>1 · Sua conta</b>Entre ou crie a conta com e-mail e senha — a mesma do app.</div>
-      <div class="passo"><b>2 · Sua lista</b>Cole o endereço da sua lista legal. Ela é criptografada aqui no navegador.</div>
+      <div class="passo"><b>2 · Sua lista</b>Endereço M3U, Xtream Codes ou conteúdo colado. Tudo é criptografado aqui no navegador.</div>
       <div class="passo"><b>3 · Ativar</b>Toque em ativar. No servidor fica só a cópia criptografada, que nem nós lemos.</div>
       <div class="passo"><b>4 · Abrir o app</b>Na TV ou no celular, entre com a mesma conta e assista.</div>
     </div>
@@ -108,15 +113,60 @@
     <h2>2 · Sua lista</h2>
     <p id="contaInfo" class="muted"></p>
     <p id="assinaturaInfo" class="muted small" style="margin-top:6px"></p>
+    <label>💬 Não entende de IPTV? Joga aqui do jeito que o fornecedor mandou</label>
+    <p class="muted small">Cole a mensagem bagunçada, o link solto, servidor/usuário/senha
+      ou a lista inteira. O assistente organiza <b>aqui no seu navegador</b> — nada é
+      enviado para terceiros, e senha nunca aparece na conversa.</p>
+    <div class="chat" id="chatBox" aria-live="polite"></div>
+    <textarea id="chatTexto" autocomplete="off" autocapitalize="none" spellcheck="false"
+      placeholder="Cole aqui o que o fornecedor te mandou…"></textarea>
+    <div class="linha">
+      <button type="button" class="btn2" id="btnChatEnviar">Enviar para o assistente</button>
+      <a class="btn2" style="text-decoration:none" target="_blank" rel="noopener"
+        href="https://wa.me/5569992831760?text=Ol%C3%A1!%20Quero%20ajuda%20para%20ativar%20minha%20lista%20no%20Alex%20IPTV">💬 Pedir ajuda no WhatsApp</a>
+    </div>
+    <div class="linha" id="chatAcoes"></div>
+    <p class="muted small" style="margin-top:10px">Prefere preencher você mesmo? Use as opções abaixo.</p>
     <label for="nomeLista">Nome da lista (só para você reconhecer)</label>
     <input id="nomeLista" type="text" value="Casa" maxlength="40" autocomplete="off">
-    <label for="lista">Endereço da sua lista</label>
-    <textarea id="lista" autocomplete="off" autocapitalize="none" spellcheck="false"
-      placeholder="Cole aqui o endereço da sua lista (começa com http:// ou https://)"></textarea>
-    <div class="linha">
-      <button type="button" class="btn2" id="btnColar">📋 Colar da área de transferência</button>
-      <button type="button" class="btn2" id="btnLimpar">Limpar campo</button>
+    <label>Como você quer ativar?</label>
+    <div class="abas" role="tablist" aria-label="Forma de ativar a lista">
+      <button type="button" class="aba ativa" id="abaEndereco">Endereço M3U</button>
+      <button type="button" class="aba" id="abaXtream">Xtream Codes</button>
+      <button type="button" class="aba" id="abaConteudo">Colar conteúdo</button>
     </div>
+    <div id="painelEndereco">
+      <label for="lista">Endereço da sua lista</label>
+      <textarea id="lista" autocomplete="off" autocapitalize="none" spellcheck="false"
+        placeholder="Cole aqui o endereço da sua lista (começa com http:// ou https://)"></textarea>
+      <div class="linha">
+        <button type="button" class="btn2" id="btnColar">📋 Colar da área de transferência</button>
+        <button type="button" class="btn2" id="btnLimpar">Limpar campo</button>
+      </div>
+    </div>
+    <div id="painelXtream" class="oculto">
+      <p class="muted small">Use <b>só o seu acesso</b> Xtream Codes, contratado por você.
+        Usuário e senha são criptografados aqui no navegador junto com a lista:
+        no servidor não fica nada em texto puro, e nada é mostrado de volta.</p>
+      <label for="xtServidor">Servidor</label>
+      <input id="xtServidor" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+        placeholder="Ex.: servidor.exemplo.com:8080">
+      <label for="xtUsuario">Usuário</label>
+      <input id="xtUsuario" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+        placeholder="Seu usuário Xtream">
+      <label for="xtSenha">Senha</label>
+      <input id="xtSenha" type="password" autocomplete="off"
+        placeholder="Sua senha Xtream (só nesta página oficial)">
+    </div>
+    <div id="painelConteudo" class="oculto">
+      <label for="conteudoM3u">Conteúdo da sua lista M3U</label>
+      <textarea id="conteudoM3u" autocomplete="off" autocapitalize="none" spellcheck="false"
+        style="min-height:160px" placeholder="Cole aqui o conteúdo inteiro da lista, começando com #EXTM3U (limite de 2 MB)"></textarea>
+      <p class="muted small">Limite de <b>2 MB</b> nesta opção. Lista maior: use o endereço M3U ou o Xtream Codes.</p>
+    </div>
+    <label for="epgUrl">Guia de programação EPG/XMLTV (opcional)</label>
+    <input id="epgUrl" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+      placeholder="Endereço do guia, se o seu fornecedor tiver (pode deixar vazio)">
     <button type="button" class="btn" id="btnAtivar">✅ Ativar minha lista na conta</button>
     <div class="msg" id="msgLista" role="status"></div>
     <div class="linha">
@@ -154,7 +204,8 @@
       <li>A assinatura do Alex IPTV é do <b>aplicativo</b> (player + sincronização). Ela <b>não inclui</b>
         canais nem filmes, e a gente não vende lista.</li>
       <li>Esta página não cobra nada: o Pix da assinatura é gerado dentro do app.</li>
-      <li>Nunca compartilhe endereço de lista com senha em chat ou print — cole só aqui ou direto no app.</li>
+      <li>Nunca compartilhe endereço de lista, usuário ou senha em chat ou print — digite só aqui, nesta página oficial.</li>
+      <li>No Xtream Codes, use só o seu acesso. A gente não vende lista nem acesso.</li>
     </ul>
   </section>
 
@@ -241,6 +292,36 @@ function pacote(nome, url, atualizadoMs){
   var n = (nome || "Casa").replace(/[\r\n]/g," ").trim() || "Casa";
   return "ALEXIPTV1\n" + atualizadoMs + "\n" + n + "\n" + url.trim();
 }
+// v4.0: pacote v2 (tipo url|m3u + EPG opcional), igual ao app.
+function pacoteV2(nome, tipo, payload, epg, atualizadoMs){
+  var n = (nome || "Casa").replace(/[\r\n]/g," ").trim() || "Casa";
+  var e = (epg || "").replace(/[\r\n]/g," ").trim();
+  return "ALEXIPTV2\n" + atualizadoMs + "\n" + n + "\n" + tipo + "\n" + e + "\n" + payload.trim();
+}
+// Login Xtream da própria pessoa -> get.php m3u_plus (mesma regra do app).
+function xtreamUrl(servidor, usuario, senha){
+  var host = (servidor || "").trim(), user = (usuario || "").trim(), pass = (senha || "").trim();
+  if (!host || !user || !pass) return null;
+  if (/\s/.test(host) || /\s/.test(user) || /\s/.test(pass)) return null;
+  if (!/^https?:\/\//i.test(host)) host = "http://" + host;
+  var i = host.toLowerCase().indexOf("/get.php");
+  if (i > 0) host = host.substring(0, i);
+  while (host.endsWith("/")) host = host.substring(0, host.length - 1);
+  var resto = host.substring(host.indexOf("://") + 3);
+  if (!resto || resto.charAt(0) === "/") return null;
+  return host + "/get.php?username=" + encodeURIComponent(user)
+    + "&password=" + encodeURIComponent(pass) + "&type=m3u_plus&output=ts";
+}
+var metodoLista = "endereco"; // endereco | xtream | conteudo
+function trocarMetodo(m){
+  metodoLista = m;
+  $("abaEndereco").classList.toggle("ativa", m === "endereco");
+  $("abaXtream").classList.toggle("ativa", m === "xtream");
+  $("abaConteudo").classList.toggle("ativa", m === "conteudo");
+  $("painelEndereco").classList.toggle("oculto", m !== "endereco");
+  $("painelXtream").classList.toggle("oculto", m !== "xtream");
+  $("painelConteudo").classList.toggle("oculto", m !== "conteudo");
+}
 async function criptografar(texto, senha, saltBytes){
   var chave = await derivarChave(senha, saltBytes);
   var iv = crypto.getRandomValues(new Uint8Array(12));
@@ -295,6 +376,7 @@ function entrarNaConta(dados, emailDigitado, senha){
   $("secaoLista").classList.remove("oculto");
   $("contaInfo").textContent = "Conta: " + mascaraEmail(sessao.email) + " ✅";
   mostrarAssinatura();
+  iniciarChat();
   $("lista").focus();
 }
 
@@ -328,14 +410,193 @@ async function acaoConta(){
   }
 }
 
-async function ativar(){
-  limparMsg("msgLista");
-  $("secaoPronto").classList.add("oculto");
-  var url = $("lista").value.trim();
-  if (!/^https?:\/\/\S+$/i.test(url)) {
-    msg("msgLista", "Cole o endereço completo da sua lista, começando com http:// ou https://, sem espaços.", "erro");
+
+// ---------- v4.0: assistente guiado local (sem IA/servidor) ----------
+// Reconhece texto bagunçado do fornecedor aqui no navegador.
+// Nunca mostra/registra credencial completa: resumo sempre mascarado,
+// campo limpo após ler, nada testado no fornecedor.
+function mascararUsuario(u){
+  u = (u || "").trim();
+  return (u.length <= 2 ? u.substring(0,1) : u.substring(0,2)) + "•••";
+}
+function hostDe(url){
+  var m = String(url || "").match(/^https?:\/\/([^\/:?#]+(?::\d+)?)/i);
+  return m ? m[1] : "servidor da lista";
+}
+function analisarTextoBaguncado(texto){
+  var t = String(texto || "").trim();
+  if (!t) return null;
+  var epg = "";
+  var urls = t.match(/https?:\/\/[^\s"'<>]+/gi) || [];
+  urls = urls.map(function(u){ return u.replace(/[),.;]+$/, ""); });
+  for (var i = 0; i < urls.length; i++) {
+    if (/epg|xmltv|guia/i.test(urls[i]) && !epg) epg = urls[i];
+  }
+  // Conteúdo M3U inteiro.
+  if (t.indexOf("#EXTM3U") >= 0 && t.indexOf("#EXTINF") >= 0) {
+    var canais = (t.match(/#EXTINF/g) || []).length;
+    return { tipo:"m3u", payload:t, epg:epg,
+      resumo:"Entendi: é o conteúdo inteiro de uma lista M3U, com cerca de "
+        + canais + " canais/filmes." + (epg ? "\nTambém achei um guia EPG." : "") };
+  }
+  // Link get.php com usuário/senha: vira Xtream mascarado.
+  for (var j = 0; j < urls.length; j++) {
+    var u = urls[j];
+    if (/\/get\.php/i.test(u) && /[?&]username=/i.test(u)) {
+      var user = decodeURIComponent((u.match(/[?&]username=([^&]*)/i) || [])[1] || "");
+      var pass = decodeURIComponent((u.match(/[?&]password=([^&]*)/i) || [])[1] || "");
+      var base = u.substring(0, u.toLowerCase().indexOf("/get.php"));
+      var montado = xtreamUrl(base, user, pass);
+      if (montado) return { tipo:"url", payload:montado, epg:epg,
+        resumo:"Entendi: é um acesso Xtream Codes.\nServidor: " + hostDe(base)
+          + "\nUsuário: " + mascararUsuario(user) + "\nSenha: •••• (escondida)"
+          + (epg ? "\nTambém achei um guia EPG." : "") };
+    }
+  }
+  // Servidor/usuário/senha rotulados ou em linhas separadas.
+  function rotulo(nomes){
+    var re = new RegExp("(?:^|\\n)\\s*(?:" + nomes + ")\\s*[:=]\\s*(\\S+)", "i");
+    var m = t.match(re);
+    return m ? m[1].trim() : "";
+  }
+  var servidor = rotulo("servidor|server|host|url|endere[cç]o|dns");
+  var usuario = rotulo("usu[aá]rio|user|username|login");
+  var senha = rotulo("senha|password|pass");
+  if (!servidor && urls.length) servidor = urls[0];
+  if (servidor && usuario && senha) {
+    var montado2 = xtreamUrl(servidor, usuario, senha);
+    if (montado2) return { tipo:"url", payload:montado2, epg:epg,
+      resumo:"Entendi: é um acesso Xtream Codes.\nServidor: " + hostDe(montado2)
+        + "\nUsuário: " + mascararUsuario(usuario) + "\nSenha: •••• (escondida)"
+        + (epg ? "\nTambém achei um guia EPG." : "") };
+  }
+  // Link solto de lista.
+  var linksLista = urls.filter(function(x){ return x !== epg; });
+  if (linksLista.length === 1) {
+    return { tipo:"url", payload:linksLista[0], epg:epg,
+      resumo:"Entendi: é o endereço de uma lista.\nServidor: "
+        + hostDe(linksLista[0]) + " (endereço completo escondido)"
+        + (epg ? "\nTambém achei um guia EPG." : "") };
+  }
+  if (linksLista.length > 1) {
+    return { tipo:"url", payload:linksLista[0], epg:epg,
+      resumo:"Achei " + linksLista.length + " links e peguei o primeiro como lista.\nServidor: "
+        + hostDe(linksLista[0]) + " (endereço completo escondido)"
+        + (epg ? "\nTambém achei um guia EPG." : "") };
+  }
+  return null;
+}
+var chatPendente = null;
+function balao(texto, meu){
+  var d = document.createElement("div");
+  d.className = "balao " + (meu ? "eu" : "bot");
+  d.textContent = texto;
+  $("chatBox").appendChild(d);
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
+function acoesChat(botoes){
+  var caixa = $("chatAcoes"); caixa.innerHTML = "";
+  botoes.forEach(function(b){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "btn2"; btn.textContent = b.texto;
+    btn.addEventListener("click", b.acao);
+    caixa.appendChild(btn);
+  });
+}
+function iniciarChat(){
+  if ($("chatBox").children.length) return;
+  balao("Oi! 👋 Me manda do jeito que o fornecedor te passou: pode ser a mensagem "
+    + "bagunçada, um link, servidor/usuário/senha ou a lista inteira. "
+    + "Eu organizo aqui e te mostro antes de ativar — sem mostrar sua senha.");
+}
+function enviarChat(){
+  var texto = $("chatTexto").value;
+  if (!texto.trim()) { balao("Cola o texto aí em cima primeiro, do jeito que veio. 🙂"); return; }
+  $("chatTexto").value = ""; // não deixa credencial exposta na tela
+  balao("Te mandei o texto do fornecedor. 📩", true);
+  var achado = analisarTextoBaguncado(texto);
+  if (!achado) {
+    chatPendente = null;
+    balao("Hmm, não reconheci esse formato. Vamos por partes:\n"
+      + "Você tem um LINK da lista, ou tem USUÁRIO e SENHA?");
+    acoesChat([
+      { texto:"Tenho um link", acao:function(){
+          acoesChat([]); balao("Beleza! Cola só o link aqui em cima e toca em Enviar."); $("chatTexto").focus(); } },
+      { texto:"Tenho usuário e senha", acao:function(){
+          acoesChat([]); trocarMetodo("xtream");
+          balao("Perfeito: preenchi a opção Xtream Codes aqui embaixo. "
+            + "Digita servidor, usuário e senha lá — ou cola os três aqui, um por linha, que eu organizo.");
+          $("xtServidor").focus(); } },
+      { texto:"Não sei", acao:function(){
+          acoesChat([]);
+          balao("Sem problema! Chama no botão 💬 Pedir ajuda no WhatsApp aqui em cima "
+            + "que a gente ativa junto, passo a passo. Nunca mande sua senha no WhatsApp, tá?"); } }
+    ]);
     return;
   }
+  if (achado.tipo === "m3u"
+      && new TextEncoder().encode(achado.payload).length > 2 * 1024 * 1024) {
+    chatPendente = null;
+    balao("Reconheci a lista inteira, mas ela passou do limite de 2 MB desta opção. "
+      + "Me manda o link da lista ou o usuário/senha que eu ativo por lá.");
+    acoesChat([]);
+    return;
+  }
+  chatPendente = achado;
+  balao(achado.resumo + "\n\nConfere? Se estiver certo, toco em ativar e ela "
+    + "carrega sozinha no app. Se não, me manda de novo do outro jeito.");
+  acoesChat([
+    { texto:"✅ Tá certo, ativar assim", acao:function(){
+        var pendente = chatPendente; chatPendente = null; acoesChat([]);
+        balao("Ativando com segurança… 🔒", true);
+        ativar(pendente);
+      } },
+    { texto:"Não é isso", acao:function(){
+        chatPendente = null; acoesChat([]);
+        balao("Beleza, nada foi ativado. Me manda de outro jeito: link, "
+          + "servidor/usuário/senha ou a lista inteira.");
+        $("chatTexto").focus();
+      } }
+  ]);
+}
+
+async function ativar(override){
+  limparMsg("msgLista");
+  $("secaoPronto").classList.add("oculto");
+  var epg = override && override.epg ? override.epg : $("epgUrl").value.trim();
+  if (epg && !/^https?:\/\/\S+$/i.test(epg)) {
+    msg("msgLista", "O endereço do guia EPG precisa começar com http:// ou https://, sem espaços — ou deixe vazio.", "erro");
+    return;
+  }
+  var tipo = "url", payload = "";
+  if (override && override.payload) {
+    tipo = override.tipo === "m3u" ? "m3u" : "url";
+    payload = override.payload;
+  } else if (metodoLista === "xtream") {
+    payload = xtreamUrl($("xtServidor").value, $("xtUsuario").value, $("xtSenha").value) || "";
+    if (!payload) {
+      msg("msgLista", "Confira servidor, usuário e senha do seu Xtream Codes (sem espaços) e tente de novo.", "erro");
+      return;
+    }
+  } else if (metodoLista === "conteudo") {
+    tipo = "m3u";
+    payload = $("conteudoM3u").value.trim();
+    if (payload.indexOf("#EXTM3U") < 0 || payload.indexOf("#EXTINF") < 0) {
+      msg("msgLista", "Cole o conteúdo inteiro da lista, começando com #EXTM3U e com os canais (#EXTINF).", "erro");
+      return;
+    }
+    if (new TextEncoder().encode(payload).length > 2 * 1024 * 1024) {
+      msg("msgLista", "Esse conteúdo passou do limite de 2 MB. Use o endereço M3U ou o Xtream Codes.", "erro");
+      return;
+    }
+  } else {
+    payload = $("lista").value.trim();
+    if (!/^https?:\/\/\S+$/i.test(payload)) {
+      msg("msgLista", "Cole o endereço completo da sua lista, começando com http:// ou https://, sem espaços.", "erro");
+      return;
+    }
+  }
+  var url = payload; // conferência local abaixo compara o payload
   var btn = $("btnAtivar"); btn.disabled = true; btn.textContent = "Criptografando e ativando…";
   try {
     var existente = await buscarLinha();
@@ -349,7 +610,10 @@ async function ativar(){
     var salt = existente && existente.salt ? deHex(existente.salt)
                                            : crypto.getRandomValues(new Uint8Array(16));
     var agora = Date.now();
-    var selado = await criptografar(pacote($("nomeLista").value, url, agora), senhaMemoria, salt);
+    var textoPacote = (tipo === "m3u" || epg)
+      ? pacoteV2($("nomeLista").value, tipo, payload, epg, agora)
+      : pacote($("nomeLista").value, payload, agora);
+    var selado = await criptografar(textoPacote, senhaMemoria, salt);
     var res = await api("POST", "/rest/v1/iptv_sync", {
       user_id: sessao.userId, ciphertext: selado.ciphertext, salt: selado.salt,
       iv: selado.iv, updated_at: new Date(agora).toISOString()
@@ -358,10 +622,14 @@ async function ativar(){
     // Conferência local: baixa a cópia e abre aqui mesmo, sem mostrar a lista.
     var gravada = await buscarLinha();
     var aberto = gravada ? await descriptografar(gravada, senhaMemoria) : "";
-    if (aberto.split("\n").slice(3).join("\n").trim() !== url) {
+    var linhasAberto = aberto.split("\n");
+    var payloadAberto = (linhasAberto[0] === "ALEXIPTV2"
+      ? linhasAberto.slice(5) : linhasAberto.slice(3)).join("\n").trim();
+    if (payloadAberto !== url) {
       throw new Error("A cópia guardada não conferiu. Tente ativar de novo.");
     }
-    $("lista").value = "";
+    $("lista").value = ""; $("conteudoM3u").value = "";
+    $("xtUsuario").value = ""; $("xtSenha").value = ""; $("epgUrl").value = "";
     msg("msgLista", "✅ Lista ativada e conferida na sua conta.", "ok");
     $("secaoPronto").classList.remove("oculto");
     $("secaoPronto").scrollIntoView({ behavior:"smooth", block:"start" });
@@ -389,7 +657,11 @@ $("btnRecuperar").addEventListener("click", async function(){
   else msg("msgConta", "Se este e-mail tiver conta, o link de recuperação chega nele. "
     + "Depois de trocar a senha, ative sua lista de novo aqui com a senha nova.", "ok");
 });
-$("btnAtivar").addEventListener("click", ativar);
+$("btnAtivar").addEventListener("click", function(){ ativar(null); });
+$("btnChatEnviar").addEventListener("click", enviarChat);
+$("abaEndereco").addEventListener("click", function(){ trocarMetodo("endereco"); });
+$("abaXtream").addEventListener("click", function(){ trocarMetodo("xtream"); });
+$("abaConteudo").addEventListener("click", function(){ trocarMetodo("conteudo"); });
 $("btnLimpar").addEventListener("click", function(){ $("lista").value = ""; $("lista").focus(); });
 $("btnColar").addEventListener("click", async function(){
   try {
@@ -412,6 +684,10 @@ $("btnApagar").addEventListener("click", async function(){
 $("btnSair").addEventListener("click", function(){
   sessao = null; senhaMemoria = "";
   $("lista").value = ""; $("senha").value = "";
+  $("conteudoM3u").value = ""; $("xtUsuario").value = "";
+  $("xtSenha").value = ""; $("epgUrl").value = "";
+  $("chatTexto").value = ""; $("chatBox").innerHTML = "";
+  $("chatAcoes").innerHTML = ""; chatPendente = null;
   $("secaoLista").classList.add("oculto");
   $("secaoPronto").classList.add("oculto");
   $("secaoConta").classList.remove("oculto");
