@@ -115,7 +115,7 @@
   <section id="secaoLista" class="oculto" aria-label="Sua lista">
     <h2>2 · Sua lista</h2>
     <p id="contaInfo" class="muted"></p>
-    <p id="assinaturaInfo" class="muted small" style="margin-top:6px"></p>
+    <p class="muted small" style="margin-top:6px">✅ App aberto e grátis — sem cobrança. Sua conta só sincroniza sua lista.</p>
     <label>💬 Não entende de IPTV? Joga aqui do jeito que o fornecedor mandou</label>
     <p class="muted small">Cole a mensagem bagunçada, o link solto, servidor/usuário/senha
       ou a lista inteira. O assistente organiza <b>aqui no seu navegador</b> — nada é
@@ -209,13 +209,20 @@
     <a class="cta" href="https://wa.me/5569992831760?text=Ol%C3%A1!%20Quero%20ajuda%20com%20o%20Alex%20IPTV" target="_blank" rel="noopener">💬 Suporte no WhatsApp — quero instalar</a>
   </div>
 
+
+  <section aria-label="Repositório Alex Brasil">
+    <h2>🧩 Repositório Alex Brasil</h2>
+    <p>O app se atualiza pelo <b>nosso Repositório Alex Brasil</b>, no estilo Kodi: tops por gênero, categorias, coleções/franquias e regras de organização chegam <b>sem APK novo</b>, no máximo 1 vez por dia e sem travar a tela. Só pacotes de dados nossos, com conferência de segurança; sem internet, o app usa os dados guardados/embutidos.</p>
+    <p class="muted">Manifesto: <a href="https://drive.usercontent.google.com/download?id=1yXxr5wjrrASYwHUPXzb5U39ea7Bux1Ay&export=download&confirm=t">alex-brasil-repo.json</a> · App aberto e <b>sem cobrança</b>, com a sua própria lista. Na TV, Downloader código <b>6991276</b>.</p>
+  </section>
+
   <section aria-label="Aviso importante">
     <h2>Aviso importante</h2>
     <ul>
       <li>Use <b>só a sua lista legal</b>, contratada por você. Não cole lista de outra pessoa.</li>
-      <li>A assinatura do Alex IPTV é do <b>aplicativo</b> (player + sincronização). Ela <b>não inclui</b>
+      <li>O Alex IPTV é um <b>player aberto e grátis</b> (sem cobrança). Ele <b>não inclui</b>
         canais nem filmes, e a gente não vende lista.</li>
-      <li>Esta página não cobra nada: o Pix da assinatura é gerado dentro do app.</li>
+      <li>Esta página não cobra nada: a conta serve só para sincronizar a sua própria lista.</li>
       <li>Nunca compartilhe endereço de lista, usuário ou senha em chat ou print — digite só aqui, nesta página oficial.</li>
       <li>No Xtream Codes, use só o seu acesso. A gente não vende lista nem acesso.</li>
     </ul>
@@ -358,33 +365,6 @@ async function buscarLinha(){
   if (res.status >= 400) throw new Error("Não consegui conferir sua conta agora. Tente de novo.");
   return (Array.isArray(res.dados) && res.dados.length) ? res.dados[0] : null;
 }
-async function mostrarAssinatura(){
-  try {
-    var res = await api("GET", "/rest/v1/iptv_subscriptions?select=status,current_period_end,is_owner&user_id=eq."
-      + encodeURIComponent(sessao.userId));
-    if (res.status === 400) {
-      res = await api("GET", "/rest/v1/iptv_subscriptions?select=status,current_period_end&user_id=eq."
-        + encodeURIComponent(sessao.userId));
-    }
-    if (res.status === 401 || res.status === 403) {
-      $("assinaturaInfo").textContent =
-        "Sessão expirada: saia e entre de novo para conferir a assinatura.";
-      return;
-    }
-    var linha = (Array.isArray(res.dados) && res.dados.length) ? res.dados[0] : null;
-    var el = $("assinaturaInfo");
-    if (linha && linha.is_owner) el.textContent = "Conta do dono: app liberado sem assinatura. ✅";
-    else if (linha && linha.status === "active" && linha.current_period_end
-        && new Date(linha.current_period_end) > new Date()) {
-      el.textContent = "Assinatura do app ativa até "
-        + new Date(linha.current_period_end).toLocaleDateString("pt-BR") + ". ✅";
-    } else {
-      el.textContent = "Assinatura do app ainda não ativa: você pode ativar a lista aqui, "
-        + "e o Pix da assinatura é gerado dentro do app.";
-    }
-  } catch(e){ $("assinaturaInfo").textContent = ""; }
-}
-
 function entrarNaConta(dados, emailDigitado, senha){
   if (!dados || !dados.access_token || !dados.user || !dados.user.id) {
     throw new Error("Resposta inesperada do servidor. Tente de novo.");
@@ -396,7 +376,6 @@ function entrarNaConta(dados, emailDigitado, senha){
   $("secaoConta").classList.add("oculto");
   $("secaoLista").classList.remove("oculto");
   $("contaInfo").textContent = "Conta: " + mascaraEmail(sessao.email) + " ✅";
-  mostrarAssinatura();
   iniciarChat();
   $("xtServidor").focus();
 }
