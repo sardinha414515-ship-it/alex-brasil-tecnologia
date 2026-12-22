@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ativar minha lista — Alex IPTV | Alex Brasil Tecnologia</title>
 <meta name="description" content="Entre com sua conta do Alex IPTV e ative a sua própria lista. Ela é criptografada no seu navegador e carrega sozinha no app da TV e do celular.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://wkcdrcxhhfgqzqlpkrxt.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://wkcdrcxhhfgqzqlpkrxt.supabase.co https://sardinha414515-ship-it.github.io https://drive.usercontent.google.com https://drive.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a120c;--panel:#14231a;--red:#e63946;--red2:#b81f2d;--gold:#f4c542;--gold2:#ffd97a;--green:#2fbf71;--text:#fff8ec;--muted:#d8e2d2;--line:#2c4a35;--input:#0b1710}
@@ -44,7 +44,10 @@
   .aba{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(8,19,12,.6);
     color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer}
   .aba.ativa{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border-color:transparent}
-  .aba.destaque{flex:1.6;padding:18px 10px;font-size:1.12rem;border:2px solid var(--gold);color:var(--gold2)}
+  .aba.destaque{border:2px solid var(--gold);color:var(--gold2)}
+  .abas-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .abas-opcoes .aba{width:100%;min-height:62px;padding:12px 8px;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
+  @media (max-width:420px){.abas-opcoes .aba{font-size:.96rem;padding:11px 6px}}
   .aba.destaque.ativa{color:#fff;box-shadow:0 10px 28px rgba(244,197,66,.35)}
   .vantagens{background:rgba(244,197,66,.12);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:10px 0}
   .btn{display:block;width:100%;margin-top:18px;background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border:0;
@@ -78,7 +81,7 @@
   <header>
     <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAEAAQADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAAEDBAUGBwII/8QAUBAAAQMDAQQECAgKCAYCAwAAAQIDBAAFEQYSITFBBxNRkRQiMmFxgaGxFRYjQnOywdEzNTZSYnJ0gpPhJjRDRVNjs8IkJTdVkqJk8ETS4v/EABwBAAEFAQEBAAAAAAAAAAAAAAABAwQFBgIHCP/EAEARAAEDAgMDCQYEBAUFAAAAAAEAAgMEEQUhMRJBcQYTUWGBkaGx0RQiMjPB8BU0QuEWJEPCI2JygvE1NlJTov/aAAwDAQACEQMRAD8A+kaKK5/r/XxtJXarUsGaRh14b+p8w/S91P09O+oeI2DNMTzsp2F7zkr7Umt7TpoFt5wyJeMiO0cq9Z+b665jd+k2/wByWpMZ1NvZPBLIyr1qO/uxWQccW64pxxalrUcqUo5JPaTXnNa+lwuCEXcNo9fosjU4pNMbNOyOr1UqTcZ0xRVJmSHyePWOFXvqNxpKKtAA0WCqiSTco3dlKK80uaVIjNAoxRQhLijFITRk0IRzoGKKKVIgjNJwpeFJQEI40UUUIRRvopc0IRijFGd1JQhFApRvpOFCVLgUvOkFFCRLmpEa4zYawqNMkMKHNDhT7qj0lIWh2RCUOIzC2Np6Tb/bVBMh1NwZHFLw8b1KG/vzXTNNa5tOpQGmlmNMxvjunef1T86uBV6QtTbiVoUpC0nKVJOCD2iqupwqCcXaNk9XorSmxSeA+8dodfqvp+iue9H+vjdCi03ZweGYwy8d3XeY/pe/010KshUU76d5jkGa19PUMqGCSM5LO621INNafW+2R4W98mwD+d+d6AN/dXA3XFvOKccWVrWSpSlHJJPE1sOk+7m46uXGSrLMFIaA/SO9R9w9VY2tdhVMIYA46uz9FksUqTNOWjRuXqkoozRVqqpFFGaKEIooo9FCEc6M0UYpUiWk4UvKkPGkSJONLiiihCDSUtBpUJKMUc6WhCTG+ilNHGhCTFGDS0tCElHGlAJr0G1Gi6Wy8YxR6KkIjKVyp7wQNtlx0pbQOKlnAHrNcF4Gq6DCdFDCSa9BpRHCoM3V2nbbkLnCS4PmRxt+3h7apjr64XRwsafsDjyuG0sFw9ydw76ivrI25XupsdBK8XtbitOWlDlXgjFZpGsrzZbkiLqm1+DocG0Fpb2VAdoGcKFapt2PPholw3UvMODKVpruGpbLkNVxPSPhFzp0ptta2nEuIUULSQUqBwQe2u+aH1INSaeQ66R4Wx8k+O08lesfbXASMGtj0Y3g27VzcZSsMzkloj9Lik/Z66iYrTCeAuGrc/VSMKqTBOGnR2Xoszc5Kpl2lylHJeeWvPpJNRaCaSrNoDQAFWuJJuUGkzRiiulwlpaQUtIlSUtJS0ISUtJmjNKhLSE0ZpKRIl5UYpM4pQaVCTgaWilFCElFegkk7hTiWFK5UEhKASmaUJJqYiESnJ3AcSeFVs3UVgtWRJuTS1j+zZ+UV7KZfMxmpTzIHvNmi6kpZUrlT7cRauVZc69fmqLdgsMiWrgHHAcD1J++o7zWsLsD8IXdm1MHi2yfGA/d+1VRvai/KNpKmCi2M5XBvE/Ra6U/b7WjanzWIw7HFgE+rjWfm9IlkjK6uCxIuDnAbKdhJ79/srOOW/SlrcKpkt65P89tzAJ9Ccn/ANqRGtGog6mx2tDGd2WmwhR9Yyo99R3yyfqcG+J8FLjpotWtLvAeKul3vW11RtQra1aY6uDrwCD3r+wVAf02JJ6/UWpnZJG8oZyoD95eAPUDUFStWXc7fVKYCvnK8U96t9e2tDzJKwu4XHfzCcrPea5bA6TMNc7jkE4Z2Q6vazhmU8i4aRsp/wCGt7Ut1PBb5L57tyPZXtrpQlxZrS2I6uobVktBQbSodmykYFTY2jLRHwVtuSFD/EVu7hio2roESNplXURmmtlxOChABFSH0s0cbn5NsNyjsq6eWVrPedc6kq26W5bVx03YJ7ScJfUXEZG8JUgHFRujNxblgntEkobfBSOzKd/upvpA/wCnuk/ok/6aa99F4/5Jc/p0/VqDEf5gH70U2YD2Qj71WkcGFGnrdJVDukWSg4Uy6lYPoINNOjxjXjODV8RtCxWaB2TcIor2WHk8WnB6UmvJBHEEemuGyMd8Juu3Rub8QskoxRRXa4SUoNFFF0lkZooooQg76TFKTQN1KkScDRS0A0IRikNLRQEJK9oG0a804yMrFBQFGvF8hadjNOSkrddeOGmWx4yz91QG7lrW9DFqsSLcyeD0njjt8bHurzd1BrpOsSlJCw3HWsBXDICyD3gVTRTfNXxDNuF9kNsOLUAwz4owD5t3vqocZZpCxvh6q9Y2GCIPfbibnW+4cFJn2AJUVas1kkkbzHZcz7P/AOagC6aPtiwi1Wd65vjgt1Ocn1//AK1ZRdH2eMcqjl9fa6on2cKuGIzEZGwwy20nsQkCpUeHSamw8T4qPJiceguf/keGazy7xqy6NhESA1b2OW0MY7/uqP8AFG4zl7V1uy1jmlBJ9+72Vr+dBG6pooGf1CXduXcFAOIvHymhvAZ95VDF0fZ42NphT6hzdVn2DAq4ZjMRUbLDLbQ7EJAp3GaQgYqUyGOP4GgKJJUSy/McSiigUoIFOJlJVBrb8mXPpEe+r8nfWf1qf6MufSI99Rqv5D+BUuh/Mx8Ql6Qf+nulPok/6Sad6LfxJc/p0/VprpAVno+0oOxpP+mmnOi38S3P6ZP1azUX5gfe5aib8oeP1Wmd8s01wpx7yzXitAFmTqt5SKQlQwpIPpFKKWvmgG2i+kCAciozkCI55cds/u1FcsEFzyUKbP6KvvqypasIMTrIPlSuHafJQZsNo5/mxNPYPNZ97TShvZkA+ZYx7RVc/apsfJWwpSRzT4wrY4oxWipeWGIQZS2eOsWPeLeRWequSFBNnFdh6jcdxv5hYPhuNJW0k2+NLB61pJV+cNx76oLhaGoqsty2kj8x5YSe81tcO5XUVWQyW8buvMd/qAsZiHJKtpQXxWkb1ZHu9CVVYpK8rfZQopU+1kcflB99QVX22ic3EElK3VnGUeMlJ5AkbgTWt51lgdoWKynMyXI2TcdSscUV5QtDiAtCgtKt4KTkGvVOJpFFGK9BNCF5p+OMrFNgVIjJO2K5cckrdVm9SeL0jWb9kc9y6i6MGdMtY/xF++pOrMo6RLOf/iL9y6Y0WP6MtfSL99QaH55PH+1Wld+WH+3+5XeDS4xXvFIRV7dZ5eeNBFB3UmTSoSYpN9euJoOKEIFJjfSikNKhBFZ/Wn5MufSI99aCs/rX8mnPpEe+otX8h/AqZQ/mWcQvGvV7WgNLeZtP+mKk9Fv4kuf06Pq1A1uvOh9NJ7G0/wCmKn9Fn4luf0yPq1mmC1QOH0WnkN6Q8T5rSveWaa50695Zpkk5q/GizJ1W+HClpN2aXlXzTZfSSKKM0hoshLmlryFAkgEZHEVi+ky9SbfZY1vhuFp+5O9SXEnBSgeVjvA76kU1O6ombC3U/fkmJ5mwxmQ7lW621bOfuyrFZJIjpaSFSpTZyoZ+Yk8j21mY1sgMkrkRG57p3qclKUsn216iQ2ILPVsICRzPNR7Sa8Tmmn/BWZT648F2S2iU6jykNFWFKHordU8DIWiGLIbzvPWfRZeaRzyZZMz0bh99K9vRbOv+6oDZ7UlQ9m1ihqVafg+VCU214KrZUstq6tKSk5G8cT6N9dzPQ3oJ+K2n4EbUAgAOoeWkr3eUSFYOeNRJvQXo2RaZcWBblRprzZSxIU+tfVOfNOCcYzjO7gTXbZIjYEn77VHcXi5DR99i4tZL6GoyokOEuQ646txphB2EtNk7iVHyRxq5VdJ0JtL9ztqWYhUEmSw+l5DZPDa2eHprLRw5ZrfPdmtnw5t5bb6DuIWk7OyfQaZtseTd2zKuDylMKPispOEqxzIHKr/8SqIiNggMblmLk+KojhFNMCXgl7s8jkFsvjJay4W2XXZSk7j4OypwD1gVMgXaDPdLTD465PFpaShY/dODVKzJejthDDzjKE8EtqKQPUKLheZUvwSLKivXZa3MM7JUZDRAJy2oeNwG8cKdZj0rn2LBbxUeXk1E2MlrzfwWsDdSIzeFisnEuwZgquMCbImxGd8qHJIW60jgVoWACoDmlQyB28a2kEJeCHW1BTawFJUOBB4GrqCtZUsJZu3FZypoJaN4a/foRosfq4Z6SbKn/wCGv3LqNohOdLMn/MX76n6wRjpPsYA4w1+5dRtCIzpNk/5i/rUULv8AGPb9E7XN/lx/t/uV0U15KakqRgU0pNXocs6WqORSU4pOK8lNOArjReMUhG+vRFIaVCTNJxoNKKEqAKoNa/ky59Ij31oM451n9a79MufSI99Rqv5D+BUuh/Mx8Qq7WKs6M08OxA/0xVx0VpJsd0PY+j6tUWrFZ0jYR2IH1BXvo51ILXcFWl5tJYuDgAc5oXjA9R4Vm3ODKgE9A8lpw0vpHAdJ81vXh45prG+pMpOHDUer5uizLsit5RmkFeq+Z19JrKSr7Pt90eZWUutpWcJUnG7lvHmq7aurci1OTGeKEklJ4ggcKhXu2xrioKakMtyU7sFQ8bzGq6BHk25T8OQnYMoJSjByD42Dj1GvRpKfDcQoo5Y2hkzdm7dNoAgOy3i2dxpvXnsdRiOH1skT3F8Lr2drskglue43ysddyn6a690ypTyiQ6QMnmRnPvrM9LTSmmbLccZbjyShZ7NoA/7TV3cr8tlwxbeEtNt+LtAcfRT9ysT2oNFv2+asqkPo20KV8xY3p+zvNRcQhmgqWYtUAMa8gBm8N2baWtkFKw2eGWB2F05L3MBJduLr36b5lc7W+hLqGUJceecGUNstlxah24G/FeGGBfp0Kzsu9Uq4Skw3FLSQpra45Sd+cDgauOhuUwNV3Ox3aZIts+QyiOy8051boLaiVNhXInd6dmtrqbR78W52HUNwfPwjb5uy8+hIzNabXtNLWBgBezuJ9NWLtiJ9iuBI+UZBdIn2Zxem0WmBPkW9pptDReZG08GkjBCSeCiBjPKsh0YItiLlqJm3WW4QJkJ1Md5U6aXlPHBIzkkJPbjPHjXQm5LDsVMlDiSwpO2F53Y45qhkaxsUREhyM6h9/G0UtI2S6oDAG1jGeWTVe1x2S3pTxZcgjcvmLUTiHPh5abWq0Hw3ZVCLqnCysYCgVK3nfk07bnPg9pER/IR5TLuPFUDvwTyO+rzpSuydSXl6W3YnLO+uGHXwt5Lhk4XhK8J3AgJUOOTgVVad0/e77p5EuPc2YfWOGJFbdSo+EuJA8XbwUtnxkpG0Rk7qunDbjz+8goLH827s+pXm4TGwsRErCdrxnl53No55854VuuhmNbb1rRV2ems9dCbWIUPPyhzuW6RyABwPTUnol6KbTd9PtX/ULL8t911wCI8dlsFKinaUOKjkHju81dHsUXUsPWs9mb4MNPJjIMNLDKEJQsq3oGPG3Ac9xzyqFK9jQ5jdQpAL3kOOhXLeliPZtPa8buVvkNIelpLdyiJBABUgkOcMeMMg/wA6stExnEaRtQdB2vB0nfxxy9mK99ITN81CzdH50pKdP21+OmRAATtIWl0JWTu2sFCkrCs4wrHKtJGjhASlAASNwA4AVe4XlGXXz0Wbxh205rLZXJXP9ZMk9KNjPIQl+5dRdBNEaRZH+a59ar3V0ba6SLMrHCIsexdQ9Ex9nSrQx/aL99XFGbPvx+ip6vOLZ4fVWC0Y5UypvzVPcbxuphSKumuVE5ihFFMqTg1NWimFJp9rky5tlGUKbp9acU0RTwKZOS8Gkr1SV0lSVQa0/Jpz6RHvrQGs/rX8mnPpEe+otX8h/AqXQ/mWcQqTU6idLWQdiB9QVR2D8pLb+0t/WFWuoXdvTtpT+akfVFVVg36ktv7S39YVlqr53d5Ba6kFoDxd5ldqmj5Q+moYqdO8s1BrRM0WTf8AEt2KWkFLXzQvpIqhuemkyHVPRVJbUreUKG4nzdlQlxp8DwJMgBwJe+SIVnB7D5uHdXjU7j7V1Gy64lKmwQAogc6pS+8rG084rByMqO417Pg9FXVVHE+aZr2EZAt94XBFtq+7TwXjmL1lFTVkrYYnMeDmQ7I2IN9m2/XxW0iafhRXQ6UqdcG8FZ3A+irSsJag9NubTC33thRO1hZ4AZp696/ttiT8GWtK7rcE+KltBKkpP6SvsHsrG47hFWKlkMkpmkIvpkBnvvYZjRbLAsUpXUzpY4hFGDa98ycurPI6qj6TdLsP360zop2JVxkoirbTuKySMLHnHDuraa20+xoNcGTFfmu2uWrwWUuXJW91TnFpWVHcPLT66w9r1DMa15Zr5rVClWyCouIERsKSw4fJKhxIBwefCvoSdFs+tNMux1ran2u4N4C21AgjkQeRB3+YirEQVFDFHDU7tfp3BRfaIKuV81Nofs965c1eZzFrdt7cg+Cu7yg7x27jyzTcjTFhsVvkXpFusdztUtzrD8IOvNOxHVcUFTYVtIzwBAPnNYfVFl1f0XziyVKn2Yn5CStBUjHJKjxQrzZx2VYW6dqqfbWZbWmkPNSEBaFplJSCORIO+nSBCA/bAaesC/fvS3FR7mybjqJ8lQXhqLY9VCIxsPQHIrCevQhSUFTidvcDvAJKsA78Cn9I9IMrQTVzsr9rTd7O44HVMqWUFtW7CgrBxnCfWBil1Y3Js2nZaboYy7pdX23FtNug+Dtt+SAM5JOTvG7jTFhZReoDljtcgTb5qJ1DbwQhSURWUnaOSQM7hvx2U42USM27bQJA7rXdfdbPjbrTToyw7BNiM+++XXfLhfqX0rpPUDeo7AzM6gRZIAEiNnJZWQFY9BBBB5g1UXPWF2tl+k21+0wWkqIVDekXER0yUY34UpGNsHinOeHHjVbrXTV+s6Y2odEuFNxhMJjyYhG0maygYSCnmpPLng7jWesvTYxfwu2XrR8qRKb/AAjMdCXhkf5a8Ee2oscO377BtDo3hdvl2BsuNj07l5uk3wvSN3gtxVidqG4N25Dy5/hhfCcFxSVgAbDadoDG7OajXXpEYiJXHtMQPyi8thpTysIAQcLcUBvwDuA4nFNavvV2jRnNVJtYtKmwi22iE8E7TAWcuOlI3BRwAByArBxoIYkvynHVPSpCip1w4G0onJIA3DfVs15pYraOKrRTitluc2tVzcZs+4PR7i5qGSq5pOwCmK2lppG/OE8VcSAM+unI7ENcNu3yrvMfjNBbqUNspjHrdk7J2gpRJ2sYG4dtetOaQv8AqqLKcta7etUZ7qXEvLW2UZSClXA7QweG47q1jvQdOTKitRdQtm3YR1xdQS8kjG1sKG4gnONrhnnUQ1MrRsmSyn+zU97iPRV9qurzjFui3GHNYlvtYU48wptKnEpyoAniSMndkVZrbqjXBbs2rrRbmbgbw31zy4khtaVtqZUgheQnclxtSAD2hY4VqHmsVscPqXzRbT9VhcSpWQTbMeiq1oqMtOKsHUVEdTVuxypntUJYzTJFSlio6xUtpURwTZrya9HdXk76dXC85qg1r+TLn0iPfV/wrP60P9GnPpEe+otX8h/AqbQ/mWcQs1fjmw2s/oj6oqusB/pJbf2lv6wqwvv4htn6o+qKrtP7tSW39qb+sKytR80dnkFsKb5J7fMrts38Iag1Nmn5Q1ErRM+FZF/xLcilrl0vWmu7FHcdu1gZ6rGA6EHZQe0lKiMd1MWiFrbXEH4RRqVmJGUop2GnCkpI5FKRu9ZrwUYO8N5ySRob03v5L3s4owu2GMcXdFrea2WrmjmM7j85J9/31msUjnRjqB5ID2rnXMb8HbI9qqrLz0f3WyWaVcXtTrLcZBWUgLBUeQHjczgV6BgmP0dFSx0bn7RGQsDvOW7rWBxnk/VVtU+ra3ZBsc7bhx6lEudzmSrkbNanS04pJEh5PzEniM//AHjipcOHBsMcIbacJI8ZxLZWpXpIFRNIwy1ajMdyp+WoqKlbyRy+01f1toItv/HcPed4DcsXUzc3/LNPut16zvKZYlR5rJUw6h1HBQHLzEU/YJ950fPVJ05IR1KztPW19XyL36p+Yrz1Dk28OvCTGKWZadwXyWPzVdo91OxnvCGdpSC2tJKFtq4oUNxBpZ4GVLTDOLrmCofSnnqc8f39Vr9c9LNnvHRbdobXWwL0+hMdVvkoIcTtKG0QeChs53jtrnqL1qXRNrbU2/4dAW0AG5A8aMop3D0A8uHLdWibnPICQoNu7Hkl1AUU+gnhTUnYuTD0eUNoPpKVE881Sjk9BzbonjaBzF1d/wARzCRskfuka8F70NpFh9Ll2vSPDp7+FqU942yTvx3VqLppG2XBtK2Gvg+eyQuPMjDZcZWOB3cR2g1W9G84ydOLjPHMmE6WHc8Ts7ge7Fa19aWIL0lR8VgBbg7EZ3q9XE+bNeQVM1U2tcLkOabfsB0dS9diZTPpWkD3CAf3PX1qXpHXi3pTen9UFuFfkjDbnkszk8ltnhntTxz3DJ6y0jGX0rW+fd46Jbd8feieDqOzsNtspKHEkbwraCiT56u51vgXaCYdyhNTYyjtBK9xQfzkqG9J84qHa9NWmzzxPjmfKmIbU007Olqf6hB3EIB4ZG7NWcOLwhhebtdY5D6HcqqXC5S8NGbb6+q5lr+3ybY00pi6TZFsiSgpuLLX1paJHEK4kcsHtqI7NjICUqlNNqdTlBKhz4Gt1rJlhLrbctnah3A9SpXJK8bh68bj21T9HK9OQU3ewXC8xYEoSNtD0hLS2pbWyB1SyoHcN+Ugg+NnlVhQVbqqG8ty4eI/Ypqtp2Uj7wgBp3dB/ddL6MrPDV0TMLSiQXLmhT0pSHNlx1eSkgKGMAhOBjG7vqz0DdxJs1xjO2NuwotEtyMY7ZKk4SAoqBwM5zxHHjV1pt+zP2CMNPuMOWxkFlksKyhIScYB9VUmstbvaSmNNybSpdvkIOJ/WrCEL5oUEIUpJ7Dz9VdXdI5zQMyVEyYA4lY+bJuj95t90usKJGjJuMuDGfjN7KH23G0KaWVAna2tggHtGKsnk8aiaiubkjodgw0WpMGZdJTSLbBQpRWAl0LCyVYOdlJUSceUM1TTtU3S3k/CGmZiU81teMPd9ta7CZrREOFrFZDF4CZQ5udwrR5FQnBVIekewqXsSDJiK7HWju7s1IZ1TYZZwzdY2TyUrYPtxWhjmjP6gs/LTyjVpUlwVHWKf61p9O0y6h0dqFA+6mVirJhuMlWPFjmmFV4r2qvB40+mElZ7Wn5NOfSI99aCqDWn5MufSI99Rqv5D+BU2h/Ms4hZm/fiG15/NH1RVbYB/SO2/tLf1hVlfvxDa88dkfVFV1h/KS2/tLf1hWVqPnDs8gthTfJPb5ldqmD5Q+molS5v4Q+monKtGzRZF+q3SkpcbUhaQpKhggjIIrnaIfxD6QWPBvk7Je1dWpHzWneXtO7zE9ldFG6ufdLslSbLbYiEpCpEsEOni2UjcR318/4UXST+zbn3B9eI1Xv+I7LIuf3szHp26LoR4VgOl+cWNJMxEnxpcgA+hIJ9+Kqhb9Z2RQdt+oVXD85qVkg+jaJ94rP6xuepLy3CF3tYbTDUpRcjgkKzjjvOOHtrS0vJmrpKpkkgBaDe4++lZ6blHSVVM9kZs47looTIjwGGQMBttKfZT1UjGo4cu4xEsPZQ+FNqQoYKFbinI7xV2a9eiexw9w6Lx+aN7HXkFic0VHuCzHvMSUNzNxQWnOwPIG4/vJx3VIFNXWOudpmYy1/WI2JjH6yOI9ac1xUXDdsajP1XdLYv2HaOy9PFO0VHgTET4DMpvyXUhXoPMd9SDUgODhcKO5paS06hGj5nwd0hS4Z3N3JgOp7NtO411Bjqi6EPpCmXAW3EnmlQwR3GuK3WQq26ksc9G4oeLZPmOPvNdjZdD7CHBwWM14rytp/ZsSMrf1WPava+S0/tOGNY7dcdipdLvvNxplmlrKplmkKiLUritA/Br9acd1XgFZnUDvwJr61XryYl6aECWeQeR+DUfSCB31pqzldEBIJWfC8XH1HYVf0byWGN2rcj9PBYzpCWu6MxNLRGwudclhxK1HCWUIOSs92Kq3rPotqyx7BKvUGNNYSEuvM7AK18yoqB9pp3X0Z6Tq+xN26WWJ0nbiLKeKWlDxlDsIGe8VsolitdvtiYMeAx4OlOOrLYVt+nPEnz1PE4p6aINcRe5sOm5Fze+WlhxUMwmeeS4GVhn0WvbLf0lZK3u3rQGnkQYcvqoTbypDF3jp61sbWMokNb8oOB4yd6anzelPpDti7axMtFlWm6LDcSY0pTjL28DaGys7t47KlxdPMMBM3TstUFp4bRjEbcZzPa2fJP6pFVo023B1Wz4O6GVLjuvxI6srjxn8pDi0J3cQQQN3A1YRYpG4OEou7PdY36xu7Li24FQJMOeCDHkMt9x2fvZeTAk3jpIeh6k1On4ZXEbdhOsp2EN7WdplKM7jgA8ckVPm6a17bVE22+szkDgh1WDj94H31Na01aXLY5Y5zzi3risv8Ahy974kJG50K5Ebtw3Y3VWO6/lWTSs34WYL15tL4hSGgcBxfzXM/mqG+tPhGIMqo9hpzb1Wv1hZjF6B9NJtkXDu23UqG7XjV8YFF80azPaTxWhna3ekbQrMv3jRU1wonaeftzvMtbsH0Aj3Vrbf0j6mu+Db7Va1k/MM0bf/jnNQNY6g1FJ01LiXjSsZCXgAmW0sOKaOQc8yOGOVXu07ZuMxwVO1rQ7ZOR6nW8Fn0WXSEtQNu1A9DWeAcOMd4HvqUNOagYTt23UIkN8srOD7xXPsU4y4604Cy6ttWdxSoj3Vyydo1bbgSE6+medH34gFbdUnWcE/Kx2pQHMJSfcQab+Ok+MrE60KR2kbSfeKs5Gktc2o4jzWZ6ByDoJ7lge+q2RdtTW4kXKyObI4q6tQHeMirBtSW6PcOIuq00zX/oY7gbFSWdeW1z8KxIaPoCh76h6n1DbbjYVMRXyt1S0nZKCMAemop1DZpZIl2wIVzIQlX3GvPg+mZisod6knltFPvpx9TLKwsD2m/YVwylihkEhjcCO0Ji/D/kNr/VH1RVbYfyjtv7S39YVZ6nkxVMRIsdaF9Vk+IcgDGBUXScF+fqiCllBUGnUurVjclKTkk91VtQLz2GenkrOmNqfadlqfErsMwEOH01EqTKWFLNR60TdFk36rd8qx/ShbET9DyHjuchKS+g+vBHcfZWwFUusWTI0Xd2gMkxVnuGfsr51oXmOpjeNxHmvoerYHwPaegrAWKe9LskWQpagtSMKIPEg4z7KvYKFz3xH20JcUPFKjjJ7KymkHes040n/DWpPtz9tXqFqQtK0EpUk5BHI19Dt25KYc2bOIyOudl8+yBkVSQ8XaDmNMrqp1lplUSOqV4OliY2esQtGB1mN5G7iefbUi0XFF0tbUpJG0oYWOxQ410RpMTUdjDcxlDzTg2XEK5KHZ2HnmuTPQV6I1m9a3VK+D5eFMLUeR4Z844GsjhGPumqnU1UwMkGRtoSDr98Vr8VwFsdG2opXl7NRfUA7vvfktFTsd4x5CHQM7J3jtHMU1zozW41yWE0zVIwlOndRy7OtWIjp8IiLPDYVvx9nqNXdUOpZbVyTFt8Rpx+7RHNppbeNlCDxSsnlwIqOL3KtpDc+JIh/Stko9RquinbCTE45DQ/TsVvNTOqAJWDMjMfXtSa2fQiBFAWA8l7bSnO/AB3+6up6QuzVytDSkKyFIDic9h4j1HNczeultu0R1hzqVdanZ2kqGR2HfTeh787ZLkbTKXsePllR4bR4p9BrGcraE1cYnjzstryRrBTE0sotfp6d3ouuantUe/aVnW2Q8iPtJDrLy1BKWnU70kk8AeB9NYvSusZVztgaXLxMY+TdQSCSR84doPmrWuW626kcafnJ8JQ0PFiuHxEK5qKfnH003d9EadvLSQ7bUQ32xhEiFhhxPcNk+sVgIJoOY9nnJ1uDbTp353W6fHMyczRAHcRfXr6lkLY+qb0xxkuqKjGiLUnO/xiN57jXTk+UD2Vzljo+vtg1O1fLXcGb0W0lJZlL6h1SSnGNo5SfTnlU2739p1Dbep7bfLJGBwrYz1Kye11veR5qfrKUVDo+YdtNDQMtb53y1UeCp5rnDMNklxOelsrZ6K10bK6+JdY+ciJc5LQ8ydsqH1qlXsdXdLHIHlJllo/qrbWCO8Duqij2G0wNp3Tmp1W1Tp6wo8IS+0s9pSo59ec01cLvereIk28xY0+3QXutXLtzgJ8kpG02Tu3qzuNMvhEtQ6SI63yORzHXlmegrtshjhEcg0tmMxke/vCttTTBD1BppSlhKVy3EKJOBgtEfaKrNVvW43JrUjJjXOA42IV3bbUlwbAPybpA7DuPqqn1nNkXO62uRc9M3RmzRyVAymuoS64rAG2o7kI4ca1hnMtpcs14s3wO5JirLKcoWy+1s7+rcRuOBvxVlTNnw8RTtaSQDcZaXPboexQKgwV3OQOcLE5a62H31rN3Do207cfl7c8uGpXjJLLm2juP2GqlzT+tbDut90FwYTwbcVvx6FfYan6J6MrBqHRkK5SbpcYE94rypogowFkAgYzwA51cu9EmoI5zYtcB4Dg3I2k/ar3VsxjNFzhYTZwyyWOOEVoYHfE09IXPJ16QHC3qLS6EOcC6hBbUfv76gmDpuecxJ7sJZ4IfGQPX/Ot7N0x0oWwEP22LeGefV7C8+rcfZWNurbLKz8NaQmWtzm40lTY7lDFWDKuCX4XB3HXvChupZ4tWlvA3HcV5Teb9Z/6tqNmS2nghbwX7FffU+F0qXJnxZkRl8cy2ooP2im7PYNMXZGY78hxwby2teyoeoD3VcI0XZE//jLV6XFffU5kEzvejIA43UCSpp2nZlaSeFvqrmDKsuqrWiY7bWHAslKg62NpJHEZFQpegdNy8ltp6Io/4TuR3KzU2HFYgRUR4rSWmkcEipAWRU72VrmjbAuqv2x7HHmyQFQRejeyx5AcflyZSAchsgIB9JG+tK03DgR+phRmozf5raQM+ntpkrPbXknNdR00cZu0LmWrklFnFKpWTmkooqUoeq3g3U3JYTLiPR1+S8hSD6CMU4KOHHcK+aW5G4X0kRcWK4TpBa4cqfaXhsusuE4PaDsq9wrViqDpCjosetm7xb32XESjtuIQ4CQsblAgcMjf31Yx71bpLCHUS2U7YzsqWAoeYivfsEr2VNK0k2NvvuK8Kx2gfT1TtkXH35ha/SckoluxifFcTtAecfy91NdJGmxftO9Y2nMuIdtojic8U+uq6wTGDe4xRJa4nPyg7DW6lBL8F5IIUCg4wc8q875WD2TFm1MOpAPbmPEBb/kk72rDDTzaAkdhsfMrjel718IRfBZCiJTAwc8VpHP0jnV6sKKFBBAURuJ5GsdrGA7YtSN3GJltMj5RJA3BY8oevj66u7RqSFc2UhbiWJHzm1nGT5jzr0XCcTZVwNJOZH32hYHGsJfRzu2RcA/fYVPgwGLex1bIyVHaWs+UtXMk1NQ44gEJUQDxHEH1V4Tv3jf6KUnFXYa0DZAyWec9znbROaaeg2mVnwuywXj+clHVq704qE5pXTL6irwKXHPItSM4/wDIGpT0yKx+GktN/rLAqA9qa0MZzMSs9iAVVEkhpv1gBTopqz+mXHxXi6R39OwTdLTfLg8uOsFTErxgU8DvHqrodr0j0k3GCxKVqGysMvoS6gpZU4SkjI+aO2uTXjVUSfbH4kRp5bjydkKKcDj310yz9Nzlt0/b7dE0dc5XgkdtjbKsBRSkDO5J7KxONUdLtg07GnpuB9VusHrKwxEVLnDPLVSLsrW2jE9derazfLaN6pluSQpv9ZHZ5+HnrOXfVlj1RcdPQX5jTNpcmh6cXV7ICEDOyocs8Kjaq6S9cagfbItdxsUBpW1/wTbgeI86zjPowBVRYnNCyJPy8KbLnLOVeHPY2lc/J3H11Sw4bHzrZY2Xf0NIt4kAHh3K5lxB4idHK6zelwN/AEkLeXbVHQlDUUNWONcXByiQyAfWrZFYq+ybRemVfFHQ14tiyRlbbiupdwQQFt4II3dorWxLrbbdugWKJGxzQAD34qajV69obcROz5l/yqxOH4o0XjpyeLx5AqrGJ4WTZ8/cw+dlVX/pjubthRBvulJMN1WA44lxTaXN2CUkjxfQdoHgRWetqdU696P7fYWGbe1b7a8otzH3SHc+N4oxnAAVjGOAFdJYn26/RlxXUJcStOFsPJByPtrnVrSdA9K3wU2tXwZcdkJSo8AryT6QrIz2VUtqpmB8Ji2JW+9Y3sQNbfTUFW/s8MmxM2TbjdlcWyPX9hXcKx9JOn7YzHt6rNco0ZGylhpQ2sevZJNWOl9dt3m4OWm5wl2u7tZCmHM4VjjjO8HzH21bztRRYT5aCVvOJO/Z3AH01jNflq8wGdQW4qYu1qIWVHcpbYPbz2Tv9GajDDp6uLnain2A7R4FszoSOg9Nk7+I09NLzUE+0W6tPVuB6R0Lp6JUhr8G+tPoNV023puG0ZMmU4pXEl4+7h7KY09eW7/p+JcmsDrkZWkfNUNyh35qyrNMqKmjeWxuLSNbHoWhkpqerYDI0OB6Vx7W+jnLI/8ACtsJaW2dvKBjaHPdyPvFXNhlO3qwM3FLRIJKHNnfsrHH0dvrrZanZQ9YndpIOyRx85x9tYnoacUmNeY3zG3kKHrCh/tFeiUuPzR4aK7ZBcDsuGgNrZi2hsR1dSwFVgMM1eaLaIFtpp1IvfI31FwfVTxS1sZNqhyslbICj85O41VyNNKSCY74V+isY9tWtFyww+oylJjPXp3j62VLWcka+nziAkHVr3H6XVFRipb1rmsAlcdRA5p8Yeyovk5B3Hz1qYamGobtQvDh1EFZiammgOzMwtPWCElFLSU+mLLe5rD6k0HctS3x19/UDrNuIGxGQk+Lu3jGcefNbcUtfOVPUyUztuM2PAHzX0ZPTsnbsyaLAs9D+nW0Yddmuq5kuhPuFel9EGmlDcucj0PA+8VvKSpP4rWXvzp70x+HUtrc2Fzt3oZsivwVwnN+koV9gqOrod6r+p6hkNelv7lCum4pOFODGa0f1PAH6Js4XSH9HmuRzeiO+PNhAvrMlKTlKXisAe+qWR0UaoZzsMRpA/y3h/uxXd8YFJmpEfKGsjyyPZ6WTEmC0rzfMdvrdfO72jtWQAc2ucAP8Lxx/wCpNVL7U+O5sTkzWRz20qB7jivp7GKRSUrSQpIUDyIzVjHyplHzIweBI9VBfydiPwPI4gH0Xzlbm9NqWky5Eoq5hadlP/rk1srbFs3VhyDFhOgfO2EuEf8Almuiz9KWG4pPhVoiLJ4qDYSrvGDXO9UdHMnT6F3jTb7xQz4zjCjlSU8yD84eY1o8P5T0U7hFPEBfpz8f+Fna/k3WRtMsEpy6D9P+VdM3SXHGGFoaHYhpKfcKfTf7okf1tX/iPurNWK8t3iCHDsofR4riM8+0eY1ZqWlAytQSO0mtu3DsPlbtiFhB/wAo9FhX1+IRPLDM8Ef5j6q4a1PcWyNpTbg/STj3VDv1ktmtYLqm46Id6bSVNOJ3daR809vvFReFekOqacSttRStJyCORqBVcnqR42qZojkGhbl3gZEdKnUvKGrjds1DjIw6g59xOYPQqPTFzcnW9TUnPhMZXVubXE9hPu9VTYVxTcJD/UAGOyer6z89XPHmFZXU8h616mnuxfk03JvbIG7BV5WPWD31qbPBFvtMeMB4yU5V51HeanUU8koDHixbrx6FFxCmiiJkYbh3w8NSVPbcWy4lxtRStJyCOVZjpJuZlXu1TEHZfbjjaI5KSskH7a0tYvWTSn7zGaRvUWSQPWT9lNYpSRyhsxHvN04HIhO4PVSROdCD7rhn2Z3Wzbd69pD2c9YkLz6d9ejgggjIIII7QeNUWk7l4bZksrPysbxD508j9nqq8q0je2WMHcQqiWN0MpbvBXjovnqtl6uWm31YTtdexnn249IwfUa6fXEr46uyX62agYSSphwJcA+cOz1jIrtMd9uVGakMqCmnUBaCOYIyK8W5V4f7JWF7Rk7z+/qvaOTFf7XRgO1aoGofxG/+79YVg+hw+PffpW/99bzUW6xv/u/WFYLob8u+/St/76If+33/AOs/2JJP+ut/0D+9dQpKBS1kVqkU2thp4YcaQv8AWSDXulFdNe5hu02K5cxrxsuFwoDtlgO/2Owf0SRUZem4p8h11PrBq4oFW0ON4jD8Ezu0387qqlwTD5s3wt7BbyskFLTktosTX2SMFtxSe401VS5uySCrYHaAIS+qjFITRXCVLRRypKEIoBo30UiEoNFJmihCM7qOI7RRRXSFwK/sM6W17cYyUlEVR20pSOAUAoAejOKiuX+MufDVlzqG3A454u844bq2GsYzB6ZbP4Syh5mSlpK0LTlKsqUneO6t/wDFLT2fxHA/gJ+6vRm8ozRU0TXtJ2mg/fcsE/ABWVErmm1iQuW/HS09r/8AD/nR8c7Tji//AA/511L4paeH9yQP4Cfupfilp4/3JA/gJ+6nv45P/r8lG/ghn/muG6nu8C7CO5FLnWtEg7ScbqvkaztfVp2i9nAz8n/Oup/FLTo/uSB/AT91HxR07x+BIH8BP3U03loGvLxGbngnn8jw9jYy/JunauW/HO09r/8AD/nVBdL5El6hjTGivqWkbJynBzv5euu5fFLT3/Y4H8BP3UnxS06f7kgfwE/dSyctRILOjPgki5HCE7TX9S4Pa7wxbL8uQ3tGI7kKSBvAO/h5jWm+Olp7X/4f866n8UtPYx8CQP4CfupRpLT2PxHA/gJ+6kj5aCEbLWG3YupuR4mdtPfmuQXPU1nuNtfiqL2Vp8Ulvgrke+r3RPSZbrRppq33cyC7HUUtqbRtAo4gceW8d1dBOktO4x8CQP4CfuoOktPE/iSB/AT91VmJcoqfE2htRGcuiwVhhuAzYYSaeQZ9OayN36UtOTbY4wyZe2rGNpnA4+ms10batten5U9qep1BnOoDako2gN6uPZxFdT+KWnv+yQM/QJ+6vTWlbAw6l1uzQUuIIUlQYTkHt4VBGK0baQ0bWO2Sb6i98vQKd+HVJqhVl42rW0NrZ+pVtnFHEUHhSbzWXWhRzpaSilCEUYop6M0X5jLKRkuLSnHpNdAbRACQmwuVcaxgeB35TyR8nKG2D5+B+/11Q8q6fqO0fC9qU2gDr2/HaPn7PXXMlIUhakLSUqScEHiDVpitMYZi4aOz9VWYZUiaANOrcvReaWkFLyqoVokooooQlNJxoooQjFFLQKVCMUEUUcN9CFBlWW3TbjGnSYbTsqL+CcUN6KnUYzRwpS9zgATouQ0AkgaoxRik30tcrpGKKKSlQjlRRzpaEIooooQijjRRSIS0gNGaKEIooNGKVCMUDhRRSIRV9o+CqXfUvFOW4w2yfPwH/wB81UQSpawhCSpSjgAcSa6bpy0fBFqS2vHXuHbcPn7PVVthVMZpw46Nz9FV4nUiGEtGrsvVW1ZbVGmDO2p0FP8AxOPHb/xPOPP761NFa+op2VDDG8ZLJwTvp3h7DmuNqSpCyhaSlSTggjBBpK6hd9OQbuCtxHVP43Oo3H19tY2fo66RFEtIEpvkWzv7jWQqcKnhN2jaHV6LWU2JwzCzjsnr9VQ0nOnXYsiOSHmHGyOSkEU3VWWkGxCtA4EXCWkozRmkQilpKWkQiiikpUJRuo40lGcGhCWjjRSUIS0UhopEJaBSUZpUL1SGjNGaEIopKM0IS0UlFCEtFJTrMWRIVssx3XD+igmlDScgEhIAuU3QlKlrCEpKlKOAAMk1ewdH3WYoF1tMVs83Dv7hWwtGm4NowtCS7IxvdXx9Q5VaU2FzTG7hsjr9FWVOJwwizTtHq9VW6Y0v4CUzpyQZHFDZ/s/OfP7q1NFFa+CBlOwMYMlk5531Dy95zX//2Q==" alt="Alex Brasil IPTV — família assistindo TV">
     <h1>Ativar minha lista 🎄</h1>
-    <p class="sub">Entre com a sua conta do <b>Alex IPTV</b>, ative com <b>Xtream Codes</b> (recomendado ⭐) ou com o endereço da <b>sua</b> lista
+    <p class="sub">Entre com a sua conta do <b>Alex IPTV</b>, ative com <b>Xtream Codes</b> (recomendado ⭐), com o endereço da <b>sua</b> lista ou carregue o <b>🧩 Repositório Alex Brasil</b>
       e pronto: ela carrega sozinha no app da TV e do celular, sem digitar no controle remoto.</p>
   </header>
 
@@ -86,7 +89,7 @@
     <h2>Como funciona</h2>
     <div class="passos">
       <div class="passo"><b>1 · Sua conta</b>Entre ou crie a conta com e-mail e senha — a mesma do app.</div>
-      <div class="passo"><b>2 · Sua lista</b>⭐ Xtream Codes (recomendado), endereço M3U ou conteúdo colado. Tudo é criptografado aqui no navegador.</div>
+      <div class="passo"><b>2 · Sua lista</b>⭐ Xtream Codes (recomendado), endereço M3U, conteúdo colado ou 🧩 Repositório. Tudo é criptografado aqui no navegador.</div>
       <div class="passo"><b>3 · Ativar</b>Toque em ativar. No servidor fica só a cópia criptografada, que nem nós lemos.</div>
       <div class="passo"><b>4 · Abrir o app</b>Na TV ou no celular, entre com a mesma conta e assista.</div>
     </div>
@@ -130,13 +133,14 @@
     </div>
     <div class="linha" id="chatAcoes"></div>
     <p class="muted small" style="margin-top:10px">Prefere preencher você mesmo? Use as opções abaixo.</p>
-    <label for="nomeLista">Nome da lista (só para você reconhecer)</label>
+    <label for="nomeLista" id="rotuloNomeLista">Nome da lista (só para você reconhecer)</label>
     <input id="nomeLista" type="text" value="Casa" maxlength="40" autocomplete="off">
     <label>Como você quer ativar?</label>
-    <div class="abas" role="tablist" aria-label="Forma de ativar a lista">
+    <div class="abas abas-opcoes" role="tablist" aria-label="Forma de ativar a lista ou carregar o repositório">
       <button type="button" class="aba destaque ativa" id="abaXtream">⭐ Xtream Codes (recomendado)</button>
       <button type="button" class="aba" id="abaEndereco">Endereço M3U</button>
       <button type="button" class="aba" id="abaConteudo">Colar conteúdo</button>
+      <button type="button" class="aba" id="abaRepositorio">🧩 Repositório</button>
     </div>
     <div id="painelEndereco" class="oculto">
       <label for="lista">Endereço da sua lista</label>
@@ -176,7 +180,20 @@
         style="min-height:160px" placeholder="Cole aqui o conteúdo inteiro da lista, começando com #EXTM3U (limite de 2 MB)"></textarea>
       <p class="muted small">Limite de <b>2 MB</b> nesta opção. Lista maior: use o endereço M3U ou o Xtream Codes.</p>
     </div>
-    <label for="epgUrl">Guia de programação EPG/XMLTV (opcional)</label>
+    <div id="painelRepositorio" class="oculto">
+      <div class="vantagens"><b>🧩 Repositório Alex Brasil</b>
+        <p class="small" style="margin-top:6px">Tops, coleções, categorias e regras de organização do app, só com pacotes de dados nossos e conferência de segurança. Não é lista, não tem canal/filme e nunca carrega addon ou código de terceiros.</p>
+      </div>
+      <label for="repoUrl">Endereço do repositório</label>
+      <input id="repoUrl" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+        value="https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json">
+      <p class="muted small" style="margin-top:8px">Já vem preenchido com o nosso. Só o Repositório Alex Brasil entra aqui, para não derrubar o app.</p>
+      <button type="button" class="btn" id="btnCarregarRepo">🧩 Carregar repositório</button>
+      <button type="button" class="btn" id="btnUsarRepo">✅ Usar este repositório no app</button>
+      <div class="msg" id="msgRepo" role="status"></div>
+      <p class="muted small" style="margin-top:12px">Se você ainda não ativou lista, a escolha fica guardada na sua conta para quando ativar. Se já tem lista ativada, ela continua do mesmo jeito.</p>
+    </div>
+    <label for="epgUrl" id="rotuloEpg">Guia de programação EPG/XMLTV (opcional)</label>
     <input id="epgUrl" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
       placeholder="Endereço do guia, se o seu fornecedor tiver (pode deixar vazio)">
     <button type="button" class="btn" id="btnAtivar">✅ Ativar minha lista na conta</button>
@@ -213,7 +230,8 @@
   <section aria-label="Repositório Alex Brasil">
     <h2>🧩 Repositório Alex Brasil</h2>
     <p>O app se atualiza pelo <b>nosso Repositório Alex Brasil</b>, no estilo Kodi: tops por gênero, categorias, coleções/franquias e regras de organização chegam <b>sem APK novo</b>, no máximo 1 vez por dia e sem travar a tela. Só pacotes de dados nossos, com conferência de segurança; sem internet, o app usa os dados guardados/embutidos.</p>
-    <p class="muted">Manifesto: <a href="https://drive.usercontent.google.com/download?id=1yXxr5wjrrASYwHUPXzb5U39ea7Bux1Ay&export=download&confirm=t">alex-brasil-repo.json</a> · App aberto e <b>sem cobrança</b>, com a sua própria lista. Na TV, Downloader código <b>6991276</b>.</p>
+    <p>Para carregar: entre na conta aqui em cima e toque na opção <b>🧩 Repositório</b>, junto de Xtream Codes, Endereço M3U e Colar conteúdo. No app, também fica em <b>Ajustes → 🧩 Repositório Alex Brasil → Carregar repositório agora</b>.</p>
+    <p class="muted">Manifesto nosso: <a href="https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json">repo.json</a> · App aberto e <b>sem cobrança</b>, com a sua própria lista. Na TV, Downloader código <b>6991276</b>.</p>
   </section>
 
   <section aria-label="Aviso importante">
@@ -235,7 +253,8 @@
 <script>
 "use strict";
 // Alex IPTV — ativação da lista do próprio usuário.
-// Compatível com o app (SyncCrypto/SyncLogic): bundle "ALEXIPTV1",
+// Compatível com o app (SyncCrypto/SyncLogic): bundles ALEXIPTV1/2/3
+// (v3 guarda também a escolha do Repositório Alex Brasil),
 // PBKDF2-HMAC-SHA256 120000 iterações, AES-256-GCM, salt de 16 bytes
 // reaproveitado da conta, IV novo de 12 bytes, hex minúsculo em
 // public.iptv_sync (RLS por usuário). Senha só no login oficial
@@ -321,6 +340,51 @@ function pacoteV2(nome, tipo, payload, epg, atualizadoMs){
   var e = (epg || "").replace(/[\r\n]/g," ").trim();
   return "ALEXIPTV2\n" + atualizadoMs + "\n" + n + "\n" + tipo + "\n" + e + "\n" + payload.trim();
 }
+// v6.0: pacote v3 = v2 + endereço do repositório escolhido.
+// tipo "none" guarda só o repositório, sem lista ativada ainda;
+// salvar o repositório nunca apaga a lista guardada.
+function pacoteV3(nome, tipo, payload, epg, repoUrl, atualizadoMs){
+  var n = (nome || "Casa").replace(/[\r\n]/g," ").trim() || "Casa";
+  var t = (tipo === "m3u" || tipo === "none") ? tipo : "url";
+  var e = (epg || "").replace(/[\r\n]/g," ").trim();
+  var r = (repoUrl || "").replace(/[\r\n]/g," ").trim();
+  var corpo = t === "none" ? "" : String(payload || "").trim();
+  return "ALEXIPTV3\n" + atualizadoMs + "\n" + n + "\n" + t + "\n" + e
+    + "\n" + r + "\n" + corpo;
+}
+// Lê bundle v1/v2/v3 sem mostrar a lista. null se não reconhecer.
+function lerPacote(texto){
+  if (!texto) return null;
+  var linhas = String(texto).split("\n");
+  var atualizadoMs = parseInt(linhas[1], 10) || 0;
+  if (linhas[0] === "ALEXIPTV3") {
+    if (linhas.length < 7) return null;
+    var tipo3 = (linhas[3] || "").trim();
+    if (tipo3 !== "url" && tipo3 !== "m3u" && tipo3 !== "none") tipo3 = "url";
+    var payload3 = linhas.slice(6).join("\n").trim();
+    if (tipo3 !== "none" && !payload3) return null;
+    return { nome:(linhas[2] || "Casa").trim() || "Casa", tipo:tipo3,
+      epg:(linhas[4] || "").trim(), repoUrl:(linhas[5] || "").trim(),
+      payload:payload3, atualizadoMs:atualizadoMs };
+  }
+  if (linhas[0] === "ALEXIPTV2") {
+    if (linhas.length < 6) return null;
+    var payload2 = linhas.slice(5).join("\n").trim();
+    if (!payload2) return null;
+    return { nome:(linhas[2] || "Casa").trim() || "Casa",
+      tipo:(linhas[3] || "").trim() === "m3u" ? "m3u" : "url",
+      epg:(linhas[4] || "").trim(), repoUrl:"", payload:payload2,
+      atualizadoMs:atualizadoMs };
+  }
+  if (linhas[0] === "ALEXIPTV1") {
+    if (linhas.length < 4) return null;
+    var payload1 = linhas.slice(3).join("\n").trim();
+    if (!payload1) return null;
+    return { nome:(linhas[2] || "Casa").trim() || "Casa", tipo:"url",
+      epg:"", repoUrl:"", payload:payload1, atualizadoMs:atualizadoMs };
+  }
+  return null;
+}
 // Login Xtream da própria pessoa -> get.php m3u_plus (mesma regra do app).
 function xtreamUrl(servidor, usuario, senha){
   var host = (servidor || "").trim(), user = (usuario || "").trim(), pass = (senha || "").trim();
@@ -335,15 +399,23 @@ function xtreamUrl(servidor, usuario, senha){
   return host + "/get.php?username=" + encodeURIComponent(user)
     + "&password=" + encodeURIComponent(pass) + "&type=m3u_plus&output=ts";
 }
-var metodoLista = "xtream"; // endereco | xtream | conteudo
+var metodoLista = "xtream"; // endereco | xtream | conteudo | repositorio
 function trocarMetodo(m){
   metodoLista = m;
   $("abaEndereco").classList.toggle("ativa", m === "endereco");
   $("abaXtream").classList.toggle("ativa", m === "xtream");
   $("abaConteudo").classList.toggle("ativa", m === "conteudo");
+  $("abaRepositorio").classList.toggle("ativa", m === "repositorio");
   $("painelEndereco").classList.toggle("oculto", m !== "endereco");
   $("painelXtream").classList.toggle("oculto", m !== "xtream");
   $("painelConteudo").classList.toggle("oculto", m !== "conteudo");
+  $("painelRepositorio").classList.toggle("oculto", m !== "repositorio");
+  var repo = m === "repositorio";
+  $("rotuloNomeLista").classList.toggle("oculto", repo);
+  $("nomeLista").classList.toggle("oculto", repo);
+  $("rotuloEpg").classList.toggle("oculto", repo);
+  $("epgUrl").classList.toggle("oculto", repo);
+  $("btnAtivar").classList.toggle("oculto", repo);
 }
 async function criptografar(texto, senha, saltBytes){
   var chave = await derivarChave(senha, saltBytes);
@@ -377,6 +449,7 @@ function entrarNaConta(dados, emailDigitado, senha){
   $("secaoLista").classList.remove("oculto");
   $("contaInfo").textContent = "Conta: " + mascaraEmail(sessao.email) + " ✅";
   iniciarChat();
+  preencherRepoSalvo();
   $("xtServidor").focus();
 }
 
@@ -560,12 +633,275 @@ function enviarChat(){
   ]);
 }
 
+// ---------- v6.0: Repositório Alex Brasil no site ----------
+// Só o nosso entra: manifesto no nosso GitHub Pages ou o manifesto
+// nosso no Drive já usado pelo app. Terceiro é recusado ANTES de
+// baixar qualquer coisa. Pacotes só de dados, com checksum SHA-256.
+var REPO_PADRAO = "https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json";
+var REPO_DRIVE_ID = "1yXxr5wjrrASYwHUPXzb5U39ea7Bux1Ay";
+var REPO_TIPOS = ["tops","colecoes","categorias","ranking","metadados",
+  "listas-inteligentes","novidades"];
+var repoValidadoUrl = "";
+var repoValidadoInfo = null;
+
+function enderecoRepoPermitido(url){
+  try {
+    var u = new URL(String(url || "").trim());
+    if (u.protocol !== "https:" || u.username || u.password) return false;
+    if (u.port && u.port !== "443") return false;
+    var caminho = decodeURIComponent(u.pathname || "");
+    if (caminho.indexOf("..") >= 0 || caminho.indexOf("\\") >= 0) return false;
+    if (u.hostname === "sardinha414515-ship-it.github.io") {
+      return caminho.indexOf("/alex-brasil-tecnologia/repo/") === 0
+        && /\.json$/i.test(caminho);
+    }
+    if (u.hostname === "drive.usercontent.google.com") {
+      return caminho === "/download"
+        && u.searchParams.get("id") === REPO_DRIVE_ID;
+    }
+    if (u.hostname === "drive.google.com") {
+      return caminho === "/uc"
+        && u.searchParams.get("id") === REPO_DRIVE_ID;
+    }
+    return false;
+  } catch(e){ return false; }
+}
+function pareceExecutavel(nome){
+  var n = String(nome || "").toLowerCase();
+  return /\.(apk|dex|jar|so|zip|py|js|sh|exe|bat|dll)$/.test(n)
+    || n.indexOf("addon") >= 0 || n.indexOf("script") >= 0;
+}
+function jsonCanonico(valor){
+  if (valor === null || typeof valor !== "object") {
+    return JSON.stringify(valor);
+  }
+  if (Array.isArray(valor)) {
+    return "[" + valor.map(jsonCanonico).join(",") + "]";
+  }
+  return "{" + Object.keys(valor).sort().map(function(k){
+    return JSON.stringify(k) + ":" + jsonCanonico(valor[k]);
+  }).join(",") + "}";
+}
+async function sha256HexBytes(bytes){
+  var digest = await crypto.subtle.digest("SHA-256", bytes);
+  return hex(digest);
+}
+async function buscarBytesRepo(url, maxBytes){
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var opt = { method:"GET", credentials:"omit", cache:"no-store" };
+  var timer = null;
+  if (ctrl) {
+    opt.signal = ctrl.signal;
+    timer = setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 15000);
+  }
+  try {
+    var r = await fetch(url, opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var buf = await r.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > maxBytes) {
+      throw new Error("arquivo vazio ou grande demais");
+    }
+    return new Uint8Array(buf);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+// Valida manifesto + pacotes/checksums. buscarBytes(url,max) é
+// injetável para teste sintético com mock, sem rede de terceiro.
+async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes){
+  if (!manifesto || typeof manifesto !== "object") {
+    throw new Error("manifesto inválido");
+  }
+  var nome = String(manifesto.nome || "").trim();
+  if (nome.indexOf("Alex Brasil") < 0) {
+    throw new Error("esse não é o Repositório Alex Brasil");
+  }
+  var versao = manifesto.versao;
+  if (!Number.isInteger(versao) || versao < 1 || versao > 100000) {
+    throw new Error("versão do repositório inválida");
+  }
+  var pacotes = manifesto.pacotes;
+  if (!Array.isArray(pacotes) || !pacotes.length || pacotes.length > 20) {
+    throw new Error("pacotes do repositório inválidos");
+  }
+  var ids = [], vistos = {};
+  for (var i = 0; i < pacotes.length; i++) {
+    var pkg = pacotes[i] || {};
+    var id = String(pkg.id || "").trim();
+    var tipo = String(pkg.tipo || "").trim();
+    if (!id || vistos[id]) throw new Error("pacote repetido ou sem nome");
+    vistos[id] = true;
+    if (REPO_TIPOS.indexOf(tipo) < 0 || pareceExecutavel(id)
+        || pareceExecutavel(tipo)) {
+      throw new Error("pacote não permitido: " + tipo);
+    }
+    if (!Number.isInteger(pkg.versao) || pkg.versao < 1) {
+      throw new Error("versão de pacote inválida");
+    }
+    var esperado = String(pkg.sha256 || "").trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(esperado)) {
+      throw new Error("checksum ausente no pacote " + id);
+    }
+    var dados = null;
+    if (pkg.dados && typeof pkg.dados === "object") {
+      dados = pkg.dados;
+      var bytesInline = new TextEncoder().encode(
+        jsonCanonico(dados) + "\n");
+      if (bytesInline.length > 262144
+          || await sha256HexBytes(bytesInline) !== esperado) {
+        throw new Error("checksum não confere: " + id);
+      }
+    } else {
+      var caminho = String(pkg.caminho || "").trim();
+      if (!caminho || caminho.indexOf("..") >= 0
+          || caminho.indexOf("://") >= 0 || caminho.charAt(0) === "/"
+          || !/\.json$/i.test(caminho) || pareceExecutavel(caminho)) {
+        throw new Error("caminho de pacote não permitido");
+      }
+      var urlPacote = new URL(caminho, manifestUrl).toString();
+      if (!enderecoRepoPermitido(urlPacote)) {
+        throw new Error("pacote fora do Repositório Alex Brasil");
+      }
+      var bytes = await buscarBytes(urlPacote, 262144);
+      if (!bytes || !bytes.length || bytes.length > 262144) {
+        throw new Error("pacote vazio ou grande demais: " + id);
+      }
+      if (Number.isInteger(pkg.tamanho) && pkg.tamanho !== bytes.length) {
+        throw new Error("tamanho não confere: " + id);
+      }
+      if (await sha256HexBytes(bytes) !== esperado) {
+        throw new Error("checksum não confere: " + id);
+      }
+      dados = JSON.parse(new TextDecoder().decode(bytes));
+    }
+    if (!dados || String(dados.tipo || "") !== tipo) {
+      throw new Error("tipo do pacote diverge: " + id);
+    }
+    ids.push(id);
+  }
+  return { nome:nome, versao:versao,
+    atualizadoEm:String(manifesto.atualizadoEm || ""), pacotes:ids };
+}
+async function carregarRepositorio(){
+  var url = $("repoUrl").value.trim();
+  repoValidadoUrl = ""; repoValidadoInfo = null;
+  if (!enderecoRepoPermitido(url)) {
+    msg("msgRepo", "Só o Repositório Alex Brasil entra aqui, para não "
+      + "derrubar o app. Nada de terceiro foi carregado.", "erro");
+    return null;
+  }
+  var btn = $("btnCarregarRepo");
+  btn.disabled = true; btn.textContent = "Carregando repositório…";
+  msg("msgRepo", "Buscando e conferindo o Repositório Alex Brasil…", "info");
+  try {
+    var bytes = await buscarBytesRepo(url, 1000000);
+    var manifesto = JSON.parse(new TextDecoder().decode(bytes));
+    var info = await validarManifestoRepo(manifesto, url, buscarBytesRepo);
+    repoValidadoUrl = url; repoValidadoInfo = info;
+    msg("msgRepo", "✅ Repositório Alex Brasil v" + info.versao
+      + " carregado\nPacotes: " + info.pacotes.join(", ") + "."
+      + (info.atualizadoEm ? "\nAtualizado em " + info.atualizadoEm + "." : "")
+      + "\nAgora toque em “Usar este repositório no app” para salvar na sua conta.", "ok");
+    return info;
+  } catch(e) {
+    msg("msgRepo", "Não consegui carregar agora. Confira a internet e "
+      + "toque em Carregar repositório de novo — sua lista não foi mexida.", "erro");
+    return null;
+  } finally {
+    btn.disabled = false; btn.textContent = "🧩 Carregar repositório";
+  }
+}
+async function usarRepositorioNoApp(){
+  if (!sessao) {
+    msg("msgRepo", "Entre na sua conta aqui em cima primeiro.", "erro");
+    return;
+  }
+  var url = $("repoUrl").value.trim();
+  if (!enderecoRepoPermitido(url)) {
+    msg("msgRepo", "Só o Repositório Alex Brasil entra aqui, para não "
+      + "derrubar o app. Nada de terceiro foi salvo.", "erro");
+    return;
+  }
+  if (repoValidadoUrl !== url || !repoValidadoInfo) {
+    var info = await carregarRepositorio();
+    if (!info) return;
+  }
+  var btn = $("btnUsarRepo");
+  btn.disabled = true; btn.textContent = "Salvando na sua conta…";
+  try {
+    var existente = await buscarLinha();
+    var atual = null;
+    if (existente) {
+      try {
+        atual = lerPacote(await descriptografar(existente, senhaMemoria));
+      } catch(e) { atual = null; }
+      if (!atual) {
+        throw new Error("Não consegui abrir a cópia guardada com a senha "
+          + "atual, então não mexi em nada para não apagar sua lista. "
+          + "Ative sua lista de novo com a senha atual e tente outra vez.");
+      }
+    }
+    var tinhaLista = !!(atual && atual.tipo !== "none" && atual.payload);
+    var agora = Date.now();
+    var textoPacote = pacoteV3(
+      atual ? atual.nome : $("nomeLista").value,
+      atual ? atual.tipo : "none",
+      atual ? atual.payload : "",
+      atual ? atual.epg : "",
+      url, agora);
+    var salt = existente && existente.salt ? deHex(existente.salt)
+                                           : crypto.getRandomValues(new Uint8Array(16));
+    var selado = await criptografar(textoPacote, senhaMemoria, salt);
+    var res = await api("POST", "/rest/v1/iptv_sync", {
+      user_id: sessao.userId, ciphertext: selado.ciphertext, salt: selado.salt,
+      iv: selado.iv, updated_at: new Date(agora).toISOString()
+    }, "resolution=merge-duplicates,return=minimal");
+    if (res.status >= 400) {
+      throw new Error("Não consegui salvar o repositório na conta agora. Tente de novo.");
+    }
+    var gravada = await buscarLinha();
+    var aberto = gravada
+      ? lerPacote(await descriptografar(gravada, senhaMemoria)) : null;
+    if (!aberto || aberto.repoUrl !== url
+        || (tinhaLista && aberto.payload !== atual.payload)) {
+      throw new Error("A cópia guardada não conferiu. Tente de novo.");
+    }
+    msg("msgRepo", tinhaLista
+      ? "✅ Repositório salvo na sua conta. Sua lista continua ativada "
+        + "do mesmo jeito; o app usa este endereço nas próximas consultas."
+      : "✅ Repositório guardado na sua conta. Quando você ativar sua "
+        + "lista, ele já entra junto; por enquanto nenhuma lista foi ativada.", "ok");
+  } catch(e) {
+    msg("msgRepo", e.message, "erro");
+  } finally {
+    btn.disabled = false; btn.textContent = "✅ Usar este repositório no app";
+  }
+}
+async function preencherRepoSalvo(){
+  try {
+    var linha = await buscarLinha();
+    if (!linha || !sessao) return;
+    var pacoteAtual = lerPacote(
+      await descriptografar(linha, senhaMemoria));
+    if (pacoteAtual && enderecoRepoPermitido(pacoteAtual.repoUrl)) {
+      $("repoUrl").value = pacoteAtual.repoUrl;
+      msg("msgRepo", "🧩 Repositório já salvo na sua conta. Toque em "
+        + "Carregar repositório para conferir a versão e os pacotes.", "info");
+    }
+  } catch(e) { /* sem mexer na lista nem travar a página */ }
+}
+
 async function ativar(override){
   limparMsg("msgLista");
   $("secaoPronto").classList.add("oculto");
   var epg = override && override.epg ? override.epg : $("epgUrl").value.trim();
   if (epg && !/^https?:\/\/\S+$/i.test(epg)) {
     msg("msgLista", "O endereço do guia EPG precisa começar com http:// ou https://, sem espaços — ou deixe vazio.", "erro");
+    return;
+  }
+  if (!override && metodoLista === "repositorio") {
+    msg("msgRepo", "Use os botões Carregar repositório e Usar este "
+      + "repositório no app aqui em cima.", "info");
     return;
   }
   var tipo = "url", payload = "";
@@ -600,7 +936,20 @@ async function ativar(override){
   var btn = $("btnAtivar"); btn.disabled = true; btn.textContent = "Criptografando e ativando…";
   try {
     var existente = await buscarLinha();
-    if (existente && !confirm("Já existe uma lista guardada nesta conta. "
+    var pacoteExistente = null;
+    if (existente) {
+      try {
+        pacoteExistente = lerPacote(
+          await descriptografar(existente, senhaMemoria));
+      } catch(e) { pacoteExistente = null; }
+    }
+    var repoSalvo = pacoteExistente
+        && enderecoRepoPermitido(pacoteExistente.repoUrl)
+      ? pacoteExistente.repoUrl : "";
+    var jaTemLista = !!(pacoteExistente
+      && pacoteExistente.tipo !== "none" && pacoteExistente.payload);
+    if (existente && (jaTemLista || !pacoteExistente)
+        && !confirm("Já existe uma lista guardada nesta conta. "
         + "Ativar agora troca a lista guardada pela nova. Continuar?")) {
       msg("msgLista", "Nada foi alterado. Sua lista guardada continua a mesma.", "info");
       return;
@@ -610,9 +959,11 @@ async function ativar(override){
     var salt = existente && existente.salt ? deHex(existente.salt)
                                            : crypto.getRandomValues(new Uint8Array(16));
     var agora = Date.now();
-    var textoPacote = (tipo === "m3u" || epg)
-      ? pacoteV2($("nomeLista").value, tipo, payload, epg, agora)
-      : pacote($("nomeLista").value, payload, agora);
+    var textoPacote = repoSalvo
+      ? pacoteV3($("nomeLista").value, tipo, payload, epg, repoSalvo, agora)
+      : ((tipo === "m3u" || epg)
+        ? pacoteV2($("nomeLista").value, tipo, payload, epg, agora)
+        : pacote($("nomeLista").value, payload, agora));
     var selado = await criptografar(textoPacote, senhaMemoria, salt);
     var res = await api("POST", "/rest/v1/iptv_sync", {
       user_id: sessao.userId, ciphertext: selado.ciphertext, salt: selado.salt,
@@ -621,16 +972,16 @@ async function ativar(override){
     if (res.status >= 400) throw new Error("Não consegui guardar sua lista na conta agora. Tente de novo.");
     // Conferência local: baixa a cópia e abre aqui mesmo, sem mostrar a lista.
     var gravada = await buscarLinha();
-    var aberto = gravada ? await descriptografar(gravada, senhaMemoria) : "";
-    var linhasAberto = aberto.split("\n");
-    var payloadAberto = (linhasAberto[0] === "ALEXIPTV2"
-      ? linhasAberto.slice(5) : linhasAberto.slice(3)).join("\n").trim();
-    if (payloadAberto !== url) {
+    var aberto = gravada
+      ? lerPacote(await descriptografar(gravada, senhaMemoria)) : null;
+    if (!aberto || aberto.payload !== url
+        || (repoSalvo && aberto.repoUrl !== repoSalvo)) {
       throw new Error("A cópia guardada não conferiu. Tente ativar de novo.");
     }
     $("lista").value = ""; $("conteudoM3u").value = "";
     $("xtUsuario").value = ""; $("xtSenha").value = ""; $("epgUrl").value = "";
-    msg("msgLista", "✅ Lista ativada e conferida na sua conta.", "ok");
+    msg("msgLista", "✅ Lista ativada e conferida na sua conta."
+      + (repoSalvo ? " O Repositório Alex Brasil salvo continua junto." : ""), "ok");
     $("secaoPronto").classList.remove("oculto");
     $("secaoPronto").scrollIntoView({ behavior:"smooth", block:"start" });
   } catch(e){ msg("msgLista", e.message, "erro"); }
@@ -662,6 +1013,12 @@ $("btnChatEnviar").addEventListener("click", enviarChat);
 $("abaEndereco").addEventListener("click", function(){ trocarMetodo("endereco"); });
 $("abaXtream").addEventListener("click", function(){ trocarMetodo("xtream"); });
 $("abaConteudo").addEventListener("click", function(){ trocarMetodo("conteudo"); });
+$("abaRepositorio").addEventListener("click", function(){ trocarMetodo("repositorio"); });
+$("btnCarregarRepo").addEventListener("click", carregarRepositorio);
+$("btnUsarRepo").addEventListener("click", usarRepositorioNoApp);
+$("repoUrl").addEventListener("input", function(){
+  repoValidadoUrl = ""; repoValidadoInfo = null;
+});
 $("btnLimpar").addEventListener("click", function(){ $("lista").value = ""; $("lista").focus(); });
 $("btnColar").addEventListener("click", async function(){
   try {
@@ -674,12 +1031,48 @@ $("btnColar").addEventListener("click", async function(){
   }
 });
 $("btnApagar").addEventListener("click", async function(){
-  if (!confirm("Apagar a lista guardada nesta conta? "
-      + "Ela some também do app em até 1 minuto (catálogo e cache limpos).")) return;
-  var res = await api("DELETE", "/rest/v1/iptv_sync?user_id=eq." + encodeURIComponent(sessao.userId));
-  if (res.status >= 400) msg("msgLista", "Não consegui apagar agora. Tente de novo.", "erro");
-  else { $("secaoPronto").classList.add("oculto");
-         msg("msgLista", "Lista apagada. No app, ela some em até 1 minuto.", "ok"); }
+  try {
+    var existente = await buscarLinha();
+    if (!existente) {
+      msg("msgLista", "Não há lista guardada nesta conta.", "info");
+      return;
+    }
+    var atual = null;
+    try {
+      atual = lerPacote(await descriptografar(existente, senhaMemoria));
+    } catch(e) { atual = null; }
+    if (atual && enderecoRepoPermitido(atual.repoUrl)) {
+      if (!confirm("Apagar a lista guardada nesta conta? "
+          + "Ela some também do app em até 1 minuto. "
+          + "A escolha do Repositório Alex Brasil continua guardada.")) return;
+      var agora = Date.now();
+      var selado = await criptografar(
+        pacoteV3(atual.nome, "none", "", atual.epg, atual.repoUrl, agora),
+        senhaMemoria, deHex(existente.salt));
+      var resRepo = await api("POST", "/rest/v1/iptv_sync", {
+        user_id: sessao.userId, ciphertext: selado.ciphertext,
+        salt: selado.salt, iv: selado.iv,
+        updated_at: new Date(agora).toISOString()
+      }, "resolution=merge-duplicates,return=minimal");
+      if (resRepo.status >= 400) {
+        msg("msgLista", "Não consegui apagar agora. Tente de novo.", "erro");
+        return;
+      }
+      $("secaoPronto").classList.add("oculto");
+      msg("msgLista", "Lista apagada. No app, ela some em até 1 minuto. "
+        + "O Repositório Alex Brasil continua guardado na conta.", "ok");
+      return;
+    }
+    if (!confirm(atual
+        ? "Apagar a lista guardada nesta conta? Ela some também do app em até 1 minuto (catálogo e cache limpos)."
+        : "Não consegui abrir a cópia guardada com a senha atual. Apagar tudo mesmo assim, incluindo uma possível escolha de repositório?")) return;
+    var res = await api("DELETE", "/rest/v1/iptv_sync?user_id=eq." + encodeURIComponent(sessao.userId));
+    if (res.status >= 400) msg("msgLista", "Não consegui apagar agora. Tente de novo.", "erro");
+    else { $("secaoPronto").classList.add("oculto");
+           msg("msgLista", "Lista apagada. No app, ela some em até 1 minuto.", "ok"); }
+  } catch(e) {
+    msg("msgLista", e.message || "Não consegui apagar agora. Tente de novo.", "erro");
+  }
 });
 $("btnSair").addEventListener("click", function(){
   sessao = null; senhaMemoria = "";
@@ -688,6 +1081,9 @@ $("btnSair").addEventListener("click", function(){
   $("xtSenha").value = ""; $("epgUrl").value = "";
   $("chatTexto").value = ""; $("chatBox").innerHTML = "";
   $("chatAcoes").innerHTML = ""; chatPendente = null;
+  $("repoUrl").value = REPO_PADRAO;
+  repoValidadoUrl = ""; repoValidadoInfo = null; limparMsg("msgRepo");
+  trocarMetodo("xtream");
   $("secaoLista").classList.add("oculto");
   $("secaoPronto").classList.add("oculto");
   $("secaoConta").classList.remove("oculto");
