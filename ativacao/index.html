@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ativar minha lista — Alex IPTV | Alex Brasil Tecnologia</title>
 <meta name="description" content="Entre com sua conta do Alex IPTV e ative a sua própria lista. Ela é criptografada no seu navegador e carrega sozinha no app da TV e do celular.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://wkcdrcxhhfgqzqlpkrxt.supabase.co https://sardinha414515-ship-it.github.io https://drive.usercontent.google.com https://drive.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https:; base-uri 'none'; form-action 'none'">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a120c;--panel:#14231a;--red:#e63946;--red2:#b81f2d;--gold:#f4c542;--gold2:#ffd97a;--green:#2fbf71;--text:#fff8ec;--muted:#d8e2d2;--line:#2c4a35;--input:#0b1710}
@@ -183,11 +183,12 @@
     <div id="painelRepositorio" class="oculto">
       <div class="vantagens"><b>🧩 Repositório Alex Brasil</b>
         <p class="small" style="margin-top:6px">Tops, coleções, categorias e regras de organização do app, só com pacotes de dados nossos e conferência de segurança. Não é lista, não tem canal/filme e nunca carrega addon ou código de terceiros.</p>
+        <p class="small" style="margin-top:6px">🧪 <b>Repositório teu:</b> se o teu repositório estiver no formato seguro do Alex Brasil (só pacotes de dados, com conferência), ele pode ser carregado aqui e usado no app. Addon, lista, link ou código não entra.</p>
       </div>
       <label for="repoUrl">Endereço do repositório</label>
       <input id="repoUrl" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
         value="https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json">
-      <p class="muted small" style="margin-top:8px">Já vem preenchido com o nosso. Só o Repositório Alex Brasil entra aqui, para não derrubar o app.</p>
+      <p class="muted small" style="margin-top:8px">Já vem preenchido com o nosso. O teu também pode: endereço público https terminado em .json, no formato seguro Alex Brasil. Se passar na conferência, dá para salvar e usar no app.</p>
       <button type="button" class="btn" id="btnCarregarRepo">🧩 Carregar repositório</button>
       <button type="button" class="btn" id="btnUsarRepo">✅ Usar este repositório no app</button>
       <div class="msg" id="msgRepo" role="status"></div>
@@ -231,6 +232,7 @@
     <h2>🧩 Repositório Alex Brasil</h2>
     <p>O app se atualiza pelo <b>nosso Repositório Alex Brasil</b>, no estilo Kodi: tops por gênero, categorias, coleções/franquias e regras de organização chegam <b>sem APK novo</b>, no máximo 1 vez por dia e sem travar a tela. Só pacotes de dados nossos, com conferência de segurança; sem internet, o app usa os dados guardados/embutidos.</p>
     <p>Para carregar: entre na conta aqui em cima e toque na opção <b>🧩 Repositório</b>, junto de Xtream Codes, Endereço M3U e Colar conteúdo. No app, também fica em <b>Ajustes → 🧩 Repositório Alex Brasil → Carregar repositório agora</b>.</p>
+    <p>🧪 <b>Repositório teu no app:</b> outro repositório seu, no mesmo formato seguro do Alex Brasil (só pacotes de dados, com conferência), pode ser carregado na opção 🧩 Repositório aqui em cima e, se passar, salvo na conta para o app usar. Não aceita addon, lista, link ou código.</p>
     <p class="muted">Manifesto nosso: <a href="https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json">repo.json</a> · App aberto e <b>sem cobrança</b>, com a sua própria lista. Na TV, Downloader código <b>6991276</b>.</p>
   </section>
 
@@ -301,7 +303,7 @@ async function api(metodo, caminho, corpo, prefer){
     opt.body = JSON.stringify(corpo);
   }
   var r;
-  var ctrl = window.AbortController ? new AbortController() : null;
+  var ctrl = window.AbortController ? new window.AbortController() : null;
   if (ctrl) { opt.signal = ctrl.signal;
     setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 20000); }
   try { r = await fetch(SUPABASE_URL + caminho, opt); }
@@ -634,9 +636,12 @@ function enviarChat(){
 }
 
 // ---------- v6.0: Repositório Alex Brasil no site ----------
-// Só o nosso entra: manifesto no nosso GitHub Pages ou o manifesto
-// nosso no Drive já usado pelo app. Terceiro é recusado ANTES de
-// baixar qualquer coisa. Pacotes só de dados, com checksum SHA-256.
+// O nosso entra direto: manifesto no nosso GitHub Pages ou o
+// manifesto nosso no Drive já usado pelo app. Repositório teu, no
+// mesmo formato seguro, também pode ser carregado no site e usado
+// no app (Alex, 2026-12-22: o repositório é dele e ele quer testar
+// no app), se passar na validação estrita. Nunca addon/código/
+// lista/link. Pacotes só de dados, com checksum SHA-256.
 var REPO_PADRAO = "https://sardinha414515-ship-it.github.io/alex-brasil-tecnologia/repo/repo.json";
 var REPO_DRIVE_ID = "1yXxr5wjrrASYwHUPXzb5U39ea7Bux1Ay";
 var REPO_TIPOS = ["tops","colecoes","categorias","ranking","metadados",
@@ -666,6 +671,71 @@ function enderecoRepoPermitido(url){
     return false;
   } catch(e){ return false; }
 }
+// Repositório teu (formato seguro): endereço público https, sem
+// usuário/senha/token, porta 443, caminho .json, sem query/hash,
+// sem localhost/.local/IP literal. Só salva/usa no app depois de
+// passar na validação estrita do manifesto e dos pacotes.
+function enderecoRepoTeuPermitido(url){
+  try {
+    var u = new URL(String(url || "").trim());
+    if (u.protocol !== "https:" || u.username || u.password) return false;
+    if (u.port && u.port !== "443") return false;
+    if (u.search || u.hash) return false;
+    var host = String(u.hostname || "").toLowerCase();
+    if (!host || host.indexOf(".") < 0) return false;
+    if (host === "localhost" || /\.localhost$/.test(host)
+        || /\.local$/.test(host) || /\.internal$/.test(host)
+        || /\.home$/.test(host) || /\.lan$/.test(host)) return false;
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.indexOf(":") >= 0
+        || host.charAt(0) === "[") return false;
+    var caminho = decodeURIComponent(u.pathname || "");
+    if (caminho.indexOf("..") >= 0 || caminho.indexOf("\\") >= 0) return false;
+    return /\.json$/i.test(caminho);
+  } catch(e){ return false; }
+}
+// Varredura recursiva dos dados de um pacote: só dados de
+// organização. Recusa URL/link/stream, mídia/lista, get.php/
+// player_api, addon/plugin/script/executável e chave de
+// url/link/stream (etc.) com valor.
+function textoRepoInseguro(texto){
+  var t = String(texto || "").toLowerCase();
+  if (/https?:\/\//.test(t) || /(^|[^a-z0-9])www\./.test(t)
+      || t.indexOf("//") >= 0) return true;
+  if (t.indexOf("get.php") >= 0 || t.indexOf("player_api") >= 0) return true;
+  if (/\.(m3u8?|mp4|mkv|ts|avi|mov|webm|mpd|flv|wmv|mpg|mpeg|mp3|aac|ogg|apk|dex|jar|so|zip|py|js|sh|exe|bat|dll|php)([^a-z0-9]|$)/.test(t)) return true;
+  if (/(^|[^a-z])(addon|addons|plugin|plugins|script|scripts|stream|streams|streaming)([^a-z]|$)/.test(t)) return true;
+  return false;
+}
+function dadosRepoSeguros(valor, profundidade){
+  var nivel = profundidade || 0;
+  if (nivel > 12) return false;
+  if (typeof valor === "string") return !textoRepoInseguro(valor);
+  if (!valor || typeof valor !== "object") return true;
+  if (Array.isArray(valor)) {
+    for (var i = 0; i < valor.length; i++) {
+      if (!dadosRepoSeguros(valor[i], nivel + 1)) return false;
+    }
+    return true;
+  }
+  var chavesPerigosas = ["url","urls","link","links","stream","streams",
+    "streaming","addon","addons","plugin","plugins","script","scripts",
+    "executavel","executable","codigo","code"];
+  var chaves = Object.keys(valor);
+  for (var j = 0; j < chaves.length; j++) {
+    var chave = chaves[j];
+    var normalizada = chave.toLowerCase().replace(/[^a-z0-9]/g, "");
+    var conteudo = valor[chave];
+    var temValor = conteudo !== null && conteudo !== undefined
+      && conteudo !== "" && conteudo !== false
+      && !(Array.isArray(conteudo) && !conteudo.length)
+      && !(typeof conteudo === "object" && !Array.isArray(conteudo)
+           && !Object.keys(conteudo).length);
+    if (temValor && chavesPerigosas.indexOf(normalizada) >= 0) return false;
+    if (textoRepoInseguro(chave)) return false;
+    if (!dadosRepoSeguros(conteudo, nivel + 1)) return false;
+  }
+  return true;
+}
 function pareceExecutavel(nome){
   var n = String(nome || "").toLowerCase();
   return /\.(apk|dex|jar|so|zip|py|js|sh|exe|bat|dll)$/.test(n)
@@ -687,7 +757,7 @@ async function sha256HexBytes(bytes){
   return hex(digest);
 }
 async function buscarBytesRepo(url, maxBytes){
-  var ctrl = window.AbortController ? new AbortController() : null;
+  var ctrl = window.AbortController ? new window.AbortController() : null;
   var opt = { method:"GET", credentials:"omit", cache:"no-store" };
   var timer = null;
   if (ctrl) {
@@ -708,12 +778,19 @@ async function buscarBytesRepo(url, maxBytes){
 }
 // Valida manifesto + pacotes/checksums. buscarBytes(url,max) é
 // injetável para teste sintético com mock, sem rede de terceiro.
-async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes){
-  if (!manifesto || typeof manifesto !== "object") {
+// opcoes.teu=true: mesmo formato seguro, nome qualquer, pacote
+// externo só no mesmo host/origem do manifesto.
+async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes, opcoes){
+  var teu = !!(opcoes && opcoes.teu);
+  if (!manifesto || typeof manifesto !== "object" || Array.isArray(manifesto)) {
     throw new Error("manifesto inválido");
   }
   var nome = String(manifesto.nome || "").trim();
-  if (nome.indexOf("Alex Brasil") < 0) {
+  if (teu) {
+    if (!nome || nome.length > 120 || textoRepoInseguro(nome)) {
+      throw new Error("nome do repositório inválido");
+    }
+  } else if (nome.indexOf("Alex Brasil") < 0) {
     throw new Error("esse não é o Repositório Alex Brasil");
   }
   var versao = manifesto.versao;
@@ -732,7 +809,7 @@ async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes){
     if (!id || vistos[id]) throw new Error("pacote repetido ou sem nome");
     vistos[id] = true;
     if (REPO_TIPOS.indexOf(tipo) < 0 || pareceExecutavel(id)
-        || pareceExecutavel(tipo)) {
+        || textoRepoInseguro(id) || pareceExecutavel(tipo)) {
       throw new Error("pacote não permitido: " + tipo);
     }
     if (!Number.isInteger(pkg.versao) || pkg.versao < 1) {
@@ -753,13 +830,27 @@ async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes){
       }
     } else {
       var caminho = String(pkg.caminho || "").trim();
-      if (!caminho || caminho.indexOf("..") >= 0
+      var caminhoLimpo = caminho;
+      try { caminhoLimpo = decodeURIComponent(caminho); } catch(e) { caminhoLimpo = ""; }
+      if (!caminho || !caminhoLimpo || caminhoLimpo.indexOf("..") >= 0
           || caminho.indexOf("://") >= 0 || caminho.charAt(0) === "/"
+          || caminho.indexOf("\\") >= 0 || caminho.indexOf("?") >= 0
+          || caminho.indexOf("#") >= 0
           || !/\.json$/i.test(caminho) || pareceExecutavel(caminho)) {
         throw new Error("caminho de pacote não permitido");
       }
       var urlPacote = new URL(caminho, manifestUrl).toString();
-      if (!enderecoRepoPermitido(urlPacote)) {
+      if (teu) {
+        var origemManifesto = "", origemPacote = "";
+        try {
+          origemManifesto = new URL(manifestUrl).origin;
+          origemPacote = new URL(urlPacote).origin;
+        } catch(e) { /* cai na recusa abaixo */ }
+        if (!origemManifesto || origemPacote !== origemManifesto
+            || !enderecoRepoTeuPermitido(urlPacote)) {
+          throw new Error("pacote fora do host do manifesto");
+        }
+      } else if (!enderecoRepoPermitido(urlPacote)) {
         throw new Error("pacote fora do Repositório Alex Brasil");
       }
       var bytes = await buscarBytes(urlPacote, 262144);
@@ -777,26 +868,44 @@ async function validarManifestoRepo(manifesto, manifestUrl, buscarBytes){
     if (!dados || String(dados.tipo || "") !== tipo) {
       throw new Error("tipo do pacote diverge: " + id);
     }
+    if (!dadosRepoSeguros(dados)) {
+      throw new Error("pacote com link, lista, addon ou código: " + id);
+    }
     ids.push(id);
   }
-  return { nome:nome, versao:versao,
+  return { nome:nome, versao:versao, teu:teu,
     atualizadoEm:String(manifesto.atualizadoEm || ""), pacotes:ids };
 }
 async function carregarRepositorio(){
   var url = $("repoUrl").value.trim();
   repoValidadoUrl = ""; repoValidadoInfo = null;
-  if (!enderecoRepoPermitido(url)) {
-    msg("msgRepo", "Só o Repositório Alex Brasil entra aqui, para não "
-      + "derrubar o app. Nada de terceiro foi carregado.", "erro");
+  var nosso = enderecoRepoPermitido(url);
+  var teu = !nosso && enderecoRepoTeuPermitido(url);
+  if (!nosso && !teu) {
+    msg("msgRepo", "Esse endereço não entra. Use um endereço "
+      + "público https terminado em .json, sem senha nem token. "
+      + "Nada foi salvo nem carregado no app.", "erro");
     return null;
   }
   var btn = $("btnCarregarRepo");
   btn.disabled = true; btn.textContent = "Carregando repositório…";
-  msg("msgRepo", "Buscando e conferindo o Repositório Alex Brasil…", "info");
+  msg("msgRepo", teu
+    ? "🧪 Buscando e conferindo o teu repositório…"
+    : "Buscando e conferindo o Repositório Alex Brasil…", "info");
   try {
     var bytes = await buscarBytesRepo(url, 1000000);
     var manifesto = JSON.parse(new TextDecoder().decode(bytes));
-    var info = await validarManifestoRepo(manifesto, url, buscarBytesRepo);
+    var info = await validarManifestoRepo(manifesto, url, buscarBytesRepo,
+      { teu: teu });
+    if (teu) {
+      // Passou na validação estrita: pode salvar p/ usar no app.
+      repoValidadoUrl = url; repoValidadoInfo = info;
+      msg("msgRepo", "✅ " + info.nome + " v" + info.versao
+        + " carregado\nPacotes: " + info.pacotes.join(", ") + "."
+        + "\nPassou na conferência. Agora toque em “Usar este "
+        + "repositório no app” para salvar na sua conta.", "ok");
+      return info;
+    }
     repoValidadoUrl = url; repoValidadoInfo = info;
     msg("msgRepo", "✅ Repositório Alex Brasil v" + info.versao
       + " carregado\nPacotes: " + info.pacotes.join(", ") + "."
@@ -804,8 +913,13 @@ async function carregarRepositorio(){
       + "\nAgora toque em “Usar este repositório no app” para salvar na sua conta.", "ok");
     return info;
   } catch(e) {
-    msg("msgRepo", "Não consegui carregar agora. Confira a internet e "
-      + "toque em Carregar repositório de novo — sua lista não foi mexida.", "erro");
+    msg("msgRepo", teu
+      ? "🧪 Não passou: esse repositório não está no formato "
+        + "seguro/compatível do Alex Brasil (só pacotes de dados, sem "
+        + "link, lista, addon ou código), ou não respondeu. Nada foi "
+        + "salvo nem entrou no app."
+      : "Não consegui carregar agora. Confira a internet e "
+        + "toque em Carregar repositório de novo — sua lista não foi mexida.", "erro");
     return null;
   } finally {
     btn.disabled = false; btn.textContent = "🧩 Carregar repositório";
@@ -817,9 +931,10 @@ async function usarRepositorioNoApp(){
     return;
   }
   var url = $("repoUrl").value.trim();
-  if (!enderecoRepoPermitido(url)) {
-    msg("msgRepo", "Só o Repositório Alex Brasil entra aqui, para não "
-      + "derrubar o app. Nada de terceiro foi salvo.", "erro");
+  if (!enderecoRepoPermitido(url) && !enderecoRepoTeuPermitido(url)) {
+    msg("msgRepo", "Esse endereço não entra. Use o nosso ou o teu "
+      + "repositório público https .json no formato seguro Alex "
+      + "Brasil. Nada foi salvo.", "erro");
     return;
   }
   if (repoValidadoUrl !== url || !repoValidadoInfo) {
@@ -883,7 +998,8 @@ async function preencherRepoSalvo(){
     if (!linha || !sessao) return;
     var pacoteAtual = lerPacote(
       await descriptografar(linha, senhaMemoria));
-    if (pacoteAtual && enderecoRepoPermitido(pacoteAtual.repoUrl)) {
+    if (pacoteAtual && (enderecoRepoPermitido(pacoteAtual.repoUrl)
+        || enderecoRepoTeuPermitido(pacoteAtual.repoUrl))) {
       $("repoUrl").value = pacoteAtual.repoUrl;
       msg("msgRepo", "🧩 Repositório já salvo na sua conta. Toque em "
         + "Carregar repositório para conferir a versão e os pacotes.", "info");
@@ -944,7 +1060,8 @@ async function ativar(override){
       } catch(e) { pacoteExistente = null; }
     }
     var repoSalvo = pacoteExistente
-        && enderecoRepoPermitido(pacoteExistente.repoUrl)
+        && (enderecoRepoPermitido(pacoteExistente.repoUrl)
+            || enderecoRepoTeuPermitido(pacoteExistente.repoUrl))
       ? pacoteExistente.repoUrl : "";
     var jaTemLista = !!(pacoteExistente
       && pacoteExistente.tipo !== "none" && pacoteExistente.payload);
@@ -1041,7 +1158,8 @@ $("btnApagar").addEventListener("click", async function(){
     try {
       atual = lerPacote(await descriptografar(existente, senhaMemoria));
     } catch(e) { atual = null; }
-    if (atual && enderecoRepoPermitido(atual.repoUrl)) {
+    if (atual && (enderecoRepoPermitido(atual.repoUrl)
+        || enderecoRepoTeuPermitido(atual.repoUrl))) {
       if (!confirm("Apagar a lista guardada nesta conta? "
           + "Ela some também do app em até 1 minuto. "
           + "A escolha do Repositório Alex Brasil continua guardada.")) return;
