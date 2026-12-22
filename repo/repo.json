@@ -1,0 +1,63 @@
+{
+  "nome": "Repositório Alex Brasil",
+  "versao": 1,
+  "atualizadoEm": "2026-12-22",
+  "pacotes": [
+    {
+      "id": "tops",
+      "tipo": "tops",
+      "versao": 1,
+      "caminho": "pacotes/tops.json",
+      "tamanho": 5337,
+      "sha256": "4e8ecc2668f1bdd868b2e2d3d263d0c1b202f12314ccdf5539e4071ce015f73a"
+    },
+    {
+      "id": "colecoes",
+      "tipo": "colecoes",
+      "versao": 1,
+      "caminho": "pacotes/colecoes.json",
+      "tamanho": 2063,
+      "sha256": "189e28c049ca879959526cf49724fa70d4ebb7c0670eee976d1ac893c4b00902"
+    },
+    {
+      "id": "categorias",
+      "tipo": "categorias",
+      "versao": 1,
+      "caminho": "pacotes/categorias.json",
+      "tamanho": 844,
+      "sha256": "9c46b4f3f4112bf239a06a0f2c80ac09a441041578659c12f7e98487ac43cb7e"
+    },
+    {
+      "id": "ranking",
+      "tipo": "ranking",
+      "versao": 1,
+      "caminho": "pacotes/ranking.json",
+      "tamanho": 399,
+      "sha256": "2bec7d11f6907c3cd7a4e45352a3346670e355412a6076299aefbf72b4badd59"
+    },
+    {
+      "id": "metadados",
+      "tipo": "metadados",
+      "versao": 1,
+      "caminho": "pacotes/metadados.json",
+      "tamanho": 266,
+      "sha256": "7ce72a3ad432220acd4fec395397f3664de7b068869e0806ebc110b5b068fa30"
+    },
+    {
+      "id": "listas-inteligentes",
+      "tipo": "listas-inteligentes",
+      "versao": 1,
+      "caminho": "pacotes/listas-inteligentes.json",
+      "tamanho": 557,
+      "sha256": "acede548170ba325312e140867444e968f89655f2e4f21bce7fc43d32288d90d"
+    },
+    {
+      "id": "novidades",
+      "tipo": "novidades",
+      "versao": 1,
+      "caminho": "pacotes/novidades.json",
+      "tamanho": 240,
+      "sha256": "8d9ee28acb091c3e1fe1dba1c83b3864eab62d2757022369e091a75592e71573"
+    }
+  ]
+}
