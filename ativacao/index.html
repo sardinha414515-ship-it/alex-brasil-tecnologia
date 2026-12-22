@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ativar minha lista — Alex IPTV | Alex Brasil Tecnologia</title>
+<meta name="description" content="Entre com sua conta do Alex IPTV e ative a sua própria lista. Ela é criptografada no seu navegador e carrega sozinha no app da TV e do celular.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://wkcdrcxhhfgqzqlpkrxt.supabase.co; base-uri 'none'; form-action 'none'">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0a120c;--panel:#14231a;--red:#e63946;--red2:#b81f2d;--gold:#f4c542;--gold2:#ffd97a;--green:#2fbf71;--text:#fff8ec;--muted:#d8e2d2;--line:#2c4a35;--input:#0b1710}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.55;min-height:100vh;
+    background:radial-gradient(900px 500px at 85% -5%,rgba(230,57,70,.20),transparent 60%),
+               radial-gradient(800px 500px at -10% 30%,rgba(47,191,113,.16),transparent 60%),
+               radial-gradient(700px 420px at 110% 85%,rgba(244,197,66,.14),transparent 60%),
+               linear-gradient(160deg,#08130c,#0d2013 55%,#1a0f10)}
+  .luzes{display:flex;justify-content:space-between;max-width:860px;margin:0 auto;padding:10px 14px 0}
+  .luzes i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 12px 3px currentColor}
+  .luzes i:nth-child(4n+1){background:var(--red);color:rgba(230,57,70,.75)}
+  .luzes i:nth-child(4n+2){background:var(--gold);color:rgba(244,197,66,.75)}
+  .luzes i:nth-child(4n+3){background:var(--green);color:rgba(47,191,113,.75)}
+  .luzes i:nth-child(4n){background:#fff3d6;color:rgba(255,243,214,.7)}
+  .wrap{max-width:860px;margin:0 auto;padding:8px 18px 56px}
+  header{text-align:center;padding:16px 8px 4px}
+  header img{width:132px;height:132px;object-fit:cover;border-radius:30px;border:3px solid var(--gold);
+    box-shadow:0 0 42px rgba(244,197,66,.30),0 18px 40px rgba(0,0,0,.5)}
+  h1{font-size:clamp(1.9rem,6vw,3rem);margin-top:14px;line-height:1.15;
+    background:linear-gradient(90deg,var(--gold2),#fff3d6 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:640px;margin:10px auto 0;font-size:1.05rem}
+  section{background:linear-gradient(180deg,rgba(24,46,32,.92),rgba(13,26,18,.95));border:1px solid var(--line);
+    border-radius:22px;padding:24px 24px 20px;margin-top:22px;box-shadow:0 16px 38px rgba(0,0,0,.35)}
+  h2{font-size:1.35rem;color:var(--gold2);margin-bottom:10px}
+  p,li{color:var(--text)} .muted{color:var(--muted)} .small{font-size:.92rem}
+  ol,ul{padding-left:22px;margin:8px 0} li{margin:6px 0}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+  .passo{background:rgba(8,19,12,.6);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .passo b{color:var(--gold2);display:block;margin-bottom:4px}
+  label{display:block;font-weight:700;margin:16px 0 6px;color:var(--gold2)}
+  input,textarea{width:100%;background:var(--input);border:1px solid var(--line);border-radius:14px;color:var(--text);
+    padding:14px;font-size:1rem;font-family:inherit}
+  input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  textarea{min-height:92px;resize:vertical;word-break:break-all}
+  .abas{display:flex;gap:10px;margin:6px 0 4px}
+  .aba{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(8,19,12,.6);
+    color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer}
+  .aba.ativa{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border-color:transparent}
+  .btn{display:block;width:100%;margin-top:18px;background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border:0;
+    font-weight:800;font-size:1.08rem;padding:16px 22px;border-radius:16px;cursor:pointer;box-shadow:0 10px 28px rgba(230,57,70,.30)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn2{display:inline-block;margin-top:12px;background:rgba(8,19,12,.6);color:var(--gold2);border:1px solid var(--line);
+    font-weight:700;padding:11px 18px;border-radius:14px;cursor:pointer;font-size:.98rem}
+  .linha{display:flex;gap:10px;flex-wrap:wrap}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:14px;display:none;white-space:pre-line}
+  .msg.ok{display:block;background:rgba(47,191,113,.16);border:1px solid var(--green)}
+  .msg.erro{display:block;background:rgba(230,57,70,.16);border:1px solid var(--red)}
+  .msg.info{display:block;background:rgba(244,197,66,.13);border:1px solid var(--gold)}
+  .codigo{text-align:center;background:linear-gradient(180deg,rgba(58,16,20,.92),rgba(34,10,12,.95));
+    border:2px solid var(--gold);border-radius:22px;padding:20px 18px;margin-top:22px}
+  .codigo .numero{font-size:clamp(2.4rem,10vw,3.6rem);font-weight:900;letter-spacing:6px;line-height:1.15}
+  .cta{display:inline-block;margin-top:14px;background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;
+    font-weight:800;padding:15px 26px;border-radius:16px;text-decoration:none}
+  .oculto{display:none!important}
+  footer{text-align:center;color:var(--muted);margin-top:28px;font-size:.92rem}
+  a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main class="wrap">
+  <header>
+    <img src="data:image/jpeg;base64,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" alt="Alex Brasil IPTV — família assistindo TV">
+    <h1>Ativar minha lista 🎄</h1>
+    <p class="sub">Entre com a sua conta do <b>Alex IPTV</b>, cole o endereço da <b>sua</b> lista
+      e pronto: ela carrega sozinha no app da TV e do celular, sem digitar no controle remoto.</p>
+  </header>
+
+  <section aria-label="Como funciona">
+    <h2>Como funciona</h2>
+    <div class="passos">
+      <div class="passo"><b>1 · Sua conta</b>Entre ou crie a conta com e-mail e senha — a mesma do app.</div>
+      <div class="passo"><b>2 · Sua lista</b>Cole o endereço da sua lista legal. Ela é criptografada aqui no navegador.</div>
+      <div class="passo"><b>3 · Ativar</b>Toque em ativar. No servidor fica só a cópia criptografada, que nem nós lemos.</div>
+      <div class="passo"><b>4 · Abrir o app</b>Na TV ou no celular, entre com a mesma conta e assista.</div>
+    </div>
+    <p class="muted small" style="margin-top:14px">🔒 Sua senha só vai para o login oficial da conta.
+      Sua lista nunca é guardada em texto puro no servidor e nunca é compartilhada com outra conta.</p>
+  </section>
+
+  <section id="secaoConta" aria-label="Sua conta">
+    <h2>1 · Sua conta</h2>
+    <div class="abas" role="tablist">
+      <button type="button" class="aba ativa" id="abaEntrar">Já tenho conta</button>
+      <button type="button" class="aba" id="abaCriar">Criar conta</button>
+    </div>
+    <label for="email">Seu e-mail</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+    <label for="senha">Sua senha</label>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+    <button type="button" class="btn" id="btnConta">Entrar</button>
+    <div class="linha">
+      <button type="button" class="btn2" id="btnRecuperar">Esqueci minha senha</button>
+    </div>
+    <div class="msg" id="msgConta" role="status"></div>
+    <p class="muted small" style="margin-top:12px">Nunca mande sua senha para ninguém. Nem o suporte pede senha.</p>
+  </section>
+
+  <section id="secaoLista" class="oculto" aria-label="Sua lista">
+    <h2>2 · Sua lista</h2>
+    <p id="contaInfo" class="muted"></p>
+    <p id="assinaturaInfo" class="muted small" style="margin-top:6px"></p>
+    <label for="nomeLista">Nome da lista (só para você reconhecer)</label>
+    <input id="nomeLista" type="text" value="Casa" maxlength="40" autocomplete="off">
+    <label for="lista">Endereço da sua lista</label>
+    <textarea id="lista" autocomplete="off" autocapitalize="none" spellcheck="false"
+      placeholder="Cole aqui o endereço da sua lista (começa com http:// ou https://)"></textarea>
+    <div class="linha">
+      <button type="button" class="btn2" id="btnColar">📋 Colar da área de transferência</button>
+      <button type="button" class="btn2" id="btnLimpar">Limpar campo</button>
+    </div>
+    <button type="button" class="btn" id="btnAtivar">✅ Ativar minha lista na conta</button>
+    <div class="msg" id="msgLista" role="status"></div>
+    <div class="linha">
+      <button type="button" class="btn2" id="btnApagar">Apagar a lista guardada na conta</button>
+      <button type="button" class="btn2" id="btnSair">Sair da conta neste navegador</button>
+    </div>
+    <p class="muted small" style="margin-top:12px">Ativar de novo troca a lista guardada na sua conta pela nova.
+      Se você trocar a senha da conta depois, ative a lista de novo aqui com a senha nova.</p>
+  </section>
+
+  <section id="secaoPronto" class="oculto" aria-label="Pronto">
+    <h2>Pronto! 🎉</h2>
+    <p>Sua lista ficou guardada <b>criptografada</b> na sua conta.</p>
+    <ol>
+      <li>Abra o <b>Alex IPTV</b> na TV ou no celular.</li>
+      <li>Entre com o <b>mesmo e-mail e senha</b> desta página.</li>
+      <li>Sua lista carrega sozinha. Bom filme! 🍿</li>
+    </ol>
+    <p class="muted small">Se o app já estava aberto e logado, feche e abra de novo para ele puxar a lista nova.</p>
+  </section>
+
+  <div class="codigo">
+    <p style="color:var(--gold2);font-weight:700">Ainda não tem o app? Na TV, abra o Downloader e digite:</p>
+    <div class="numero">6991276</div>
+    <p class="muted">No celular, baixe direto:</p>
+    <a class="cta" href="https://drive.google.com/uc?id=1iidVY5dBNmMPgaro0c3prjuCjSNFht3-&amp;export=download">⬇ Baixar o Alex IPTV</a>
+  </div>
+
+  <section aria-label="Aviso importante">
+    <h2>Aviso importante</h2>
+    <ul>
+      <li>Use <b>só a sua lista legal</b>, contratada por você. Não cole lista de outra pessoa.</li>
+      <li>A assinatura do Alex IPTV é do <b>aplicativo</b> (player + sincronização). Ela <b>não inclui</b>
+        canais nem filmes, e a gente não vende lista.</li>
+      <li>Esta página não cobra nada: o Pix da assinatura é gerado dentro do app.</li>
+      <li>Nunca compartilhe endereço de lista com senha em chat ou print — cole só aqui ou direto no app.</li>
+    </ul>
+  </section>
+
+  <footer>Alex Brasil IPTV · Alex Brasil Tecnologia<br>
+    Celular Android · Android TV · TV Box · Fire TV</footer>
+</main>
+
+<script>
+"use strict";
+// Alex IPTV — ativação da lista do próprio usuário.
+// Compatível com o app (SyncCrypto/SyncLogic): bundle "ALEXIPTV1",
+// PBKDF2-HMAC-SHA256 120000 iterações, AES-256-GCM, salt de 16 bytes
+// reaproveitado da conta, IV novo de 12 bytes, hex minúsculo em
+// public.iptv_sync (RLS por usuário). Senha só no login oficial
+// Supabase Auth; lista só sai do navegador já criptografada.
+// Nada é gravado no navegador (sem localStorage): recarregar = entrar de novo.
+var SUPABASE_URL = "https://wkcdrcxhhfgqzqlpkrxt.supabase.co";
+var PUBLIC_KEY = "sb_publishable_tT8e2twwi_XwEZCwU7k5RA_BqyHq8mg"; // chave pública; segurança = login + RLS + criptografia
+var APP_DOWNLOAD = "https://drive.google.com/uc?id=1iidVY5dBNmMPgaro0c3prjuCjSNFht3-&export=download";
+
+var sessao = null;      // {accessToken, userId, email} só em memória
+var senhaMemoria = "";  // só em memória, para derivar a chave; nunca gravada/logada
+var modoCriar = false;
+
+function $(id){ return document.getElementById(id); }
+function msg(id, texto, tipo){
+  var el = $(id); el.textContent = texto;
+  el.className = "msg " + (tipo || "info");
+}
+function limparMsg(id){ var el = $(id); el.textContent = ""; el.className = "msg"; }
+function mascaraEmail(email){
+  var at = (email || "").indexOf("@");
+  if (at <= 0) return "••••";
+  var user = email.substring(0, at);
+  return (user.length <= 2 ? user.substring(0,1) : user.substring(0,2)) + "•••@" + email.substring(at+1);
+}
+function hex(bytes){
+  return Array.from(new Uint8Array(bytes)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+}
+function deHex(h){
+  if (!h || h.length % 2) throw new Error("hex inválido");
+  var out = new Uint8Array(h.length/2);
+  for (var i=0;i<out.length;i++) out[i] = parseInt(h.substr(i*2,2),16);
+  return out;
+}
+
+async function api(metodo, caminho, corpo, prefer){
+  var headers = { "apikey": PUBLIC_KEY, "Accept": "application/json",
+    "Authorization": "Bearer " + (sessao ? sessao.accessToken : PUBLIC_KEY) };
+  if (prefer) headers["Prefer"] = prefer;
+  var opt = { method: metodo, headers: headers };
+  if (corpo !== undefined && corpo !== null){
+    headers["Content-Type"] = "application/json";
+    opt.body = JSON.stringify(corpo);
+  }
+  var r;
+  try { r = await fetch(SUPABASE_URL + caminho, opt); }
+  catch(e){ throw new Error("Sem internet agora. Confira a conexão e tente de novo."); }
+  var texto = await r.text();
+  var dados = null;
+  try { dados = texto ? JSON.parse(texto) : null; } catch(e){ dados = null; }
+  return { status: r.status, dados: dados };
+}
+function erroAmigavel(res){
+  var m = (res.dados && (res.dados.msg || res.dados.message || res.dados.error_description)) || "";
+  var low = String(m).toLowerCase();
+  if (low.indexOf("invalid login credentials") >= 0) return "E-mail ou senha incorretos. Confira e tente de novo.";
+  if (low.indexOf("already registered") >= 0 || low.indexOf("already exists") >= 0)
+    return "Este e-mail já tem conta. Toque em “Já tenho conta” e entre com a sua senha.";
+  if (low.indexOf("password") >= 0) return "A senha precisa ter pelo menos 6 caracteres.";
+  if (low.indexOf("email") >= 0) return "Confira o e-mail digitado e tente de novo.";
+  if (res.status === 429) return "Muitas tentativas seguidas. Aguarde um minuto e tente de novo.";
+  return "Não consegui falar com o servidor da conta agora. Confira a internet e tente de novo.";
+}
+
+async function derivarChave(senha, saltBytes){
+  var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha),
+    "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name:"PBKDF2", salt:saltBytes, iterations:120000, hash:"SHA-256" },
+    base, { name:"AES-GCM", length:256 }, false, ["encrypt","decrypt"]);
+}
+function pacote(nome, url, atualizadoMs){
+  var n = (nome || "Casa").replace(/[\r\n]/g," ").trim() || "Casa";
+  return "ALEXIPTV1\n" + atualizadoMs + "\n" + n + "\n" + url.trim();
+}
+async function criptografar(texto, senha, saltBytes){
+  var chave = await derivarChave(senha, saltBytes);
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({ name:"AES-GCM", iv:iv, tagLength:128 },
+    chave, new TextEncoder().encode(texto));
+  return { ciphertext: hex(ct), salt: hex(saltBytes), iv: hex(iv) };
+}
+async function descriptografar(linha, senha){
+  var chave = await derivarChave(senha, deHex(linha.salt));
+  var claro = await crypto.subtle.decrypt(
+    { name:"AES-GCM", iv:deHex(linha.iv), tagLength:128 }, chave, deHex(linha.ciphertext));
+  return new TextDecoder().decode(claro);
+}
+
+async function buscarLinha(){
+  var res = await api("GET", "/rest/v1/iptv_sync?select=ciphertext,salt,iv,updated_at&user_id=eq."
+    + encodeURIComponent(sessao.userId));
+  if (res.status >= 400) throw new Error("Não consegui conferir sua conta agora. Tente de novo.");
+  return (Array.isArray(res.dados) && res.dados.length) ? res.dados[0] : null;
+}
+async function mostrarAssinatura(){
+  try {
+    var res = await api("GET", "/rest/v1/iptv_subscriptions?select=status,current_period_end,is_owner&user_id=eq."
+      + encodeURIComponent(sessao.userId));
+    if (res.status === 400) {
+      res = await api("GET", "/rest/v1/iptv_subscriptions?select=status,current_period_end&user_id=eq."
+        + encodeURIComponent(sessao.userId));
+    }
+    var linha = (Array.isArray(res.dados) && res.dados.length) ? res.dados[0] : null;
+    var el = $("assinaturaInfo");
+    if (linha && linha.is_owner) el.textContent = "Conta do dono: app liberado sem assinatura. ✅";
+    else if (linha && linha.status === "active" && linha.current_period_end
+        && new Date(linha.current_period_end) > new Date()) {
+      el.textContent = "Assinatura do app ativa até "
+        + new Date(linha.current_period_end).toLocaleDateString("pt-BR") + ". ✅";
+    } else {
+      el.textContent = "Assinatura do app ainda não ativa: você pode ativar a lista aqui, "
+        + "e o Pix da assinatura é gerado dentro do app.";
+    }
+  } catch(e){ $("assinaturaInfo").textContent = ""; }
+}
+
+function entrarNaConta(dados, emailDigitado, senha){
+  if (!dados || !dados.access_token || !dados.user || !dados.user.id) {
+    throw new Error("Resposta inesperada do servidor. Tente de novo.");
+  }
+  sessao = { accessToken: dados.access_token, userId: dados.user.id,
+             email: (dados.user && dados.user.email) || emailDigitado };
+  senhaMemoria = senha;
+  $("senha").value = "";
+  $("secaoConta").classList.add("oculto");
+  $("secaoLista").classList.remove("oculto");
+  $("contaInfo").textContent = "Conta: " + mascaraEmail(sessao.email) + " ✅";
+  mostrarAssinatura();
+  $("lista").focus();
+}
+
+async function acaoConta(){
+  limparMsg("msgConta");
+  if (!window.isSecureContext || !crypto.subtle) {
+    msg("msgConta", "Esta página precisa abrir em endereço seguro (https) para criptografar sua lista. "
+      + "Abra pelo link oficial ou ative a lista direto no app.", "erro");
+    return;
+  }
+  var email = $("email").value.trim();
+  var senha = $("senha").value;
+  if (email.indexOf("@") <= 0 || email.indexOf(".", email.indexOf("@")) < 0) {
+    msg("msgConta", "Confira o e-mail digitado e tente de novo.", "erro"); return;
+  }
+  if (senha.length < 6) {
+    msg("msgConta", "A senha precisa ter pelo menos 6 caracteres.", "erro"); return;
+  }
+  var btn = $("btnConta"); btn.disabled = true;
+  btn.textContent = modoCriar ? "Criando sua conta…" : "Entrando…";
+  try {
+    var res = modoCriar
+      ? await api("POST", "/auth/v1/signup", { email: email, password: senha })
+      : await api("POST", "/auth/v1/token?grant_type=password", { email: email, password: senha });
+    if (res.status >= 400) { msg("msgConta", erroAmigavel(res), "erro"); return; }
+    entrarNaConta(res.dados, email, senha);
+  } catch(e){ msg("msgConta", e.message, "erro"); }
+  finally {
+    btn.disabled = false;
+    btn.textContent = modoCriar ? "Criar conta e continuar" : "Entrar";
+  }
+}
+
+async function ativar(){
+  limparMsg("msgLista");
+  $("secaoPronto").classList.add("oculto");
+  var url = $("lista").value.trim();
+  if (!/^https?:\/\/\S+$/i.test(url)) {
+    msg("msgLista", "Cole o endereço completo da sua lista, começando com http:// ou https://, sem espaços.", "erro");
+    return;
+  }
+  var btn = $("btnAtivar"); btn.disabled = true; btn.textContent = "Criptografando e ativando…";
+  try {
+    var existente = await buscarLinha();
+    if (existente && !confirm("Já existe uma lista guardada nesta conta. "
+        + "Ativar agora troca a lista guardada pela nova. Continuar?")) {
+      msg("msgLista", "Nada foi alterado. Sua lista guardada continua a mesma.", "info");
+      return;
+    }
+    // Salt da conta: reaproveita o existente (o app deriva a mesma chave);
+    // conta nova ganha salt novo, como no app.
+    var salt = existente && existente.salt ? deHex(existente.salt)
+                                           : crypto.getRandomValues(new Uint8Array(16));
+    var agora = Date.now();
+    var selado = await criptografar(pacote($("nomeLista").value, url, agora), senhaMemoria, salt);
+    var res = await api("POST", "/rest/v1/iptv_sync", {
+      user_id: sessao.userId, ciphertext: selado.ciphertext, salt: selado.salt,
+      iv: selado.iv, updated_at: new Date(agora).toISOString()
+    }, "resolution=merge-duplicates,return=minimal");
+    if (res.status >= 400) throw new Error("Não consegui guardar sua lista na conta agora. Tente de novo.");
+    // Conferência local: baixa a cópia e abre aqui mesmo, sem mostrar a lista.
+    var gravada = await buscarLinha();
+    var aberto = gravada ? await descriptografar(gravada, senhaMemoria) : "";
+    if (aberto.split("\n").slice(3).join("\n").trim() !== url) {
+      throw new Error("A cópia guardada não conferiu. Tente ativar de novo.");
+    }
+    $("lista").value = "";
+    msg("msgLista", "✅ Lista ativada e conferida na sua conta.", "ok");
+    $("secaoPronto").classList.remove("oculto");
+    $("secaoPronto").scrollIntoView({ behavior:"smooth", block:"start" });
+  } catch(e){ msg("msgLista", e.message, "erro"); }
+  finally { btn.disabled = false; btn.textContent = "✅ Ativar minha lista na conta"; }
+}
+
+$("abaEntrar").addEventListener("click", function(){
+  modoCriar = false;
+  $("abaEntrar").classList.add("ativa"); $("abaCriar").classList.remove("ativa");
+  $("btnConta").textContent = "Entrar"; $("senha").autocomplete = "current-password";
+});
+$("abaCriar").addEventListener("click", function(){
+  modoCriar = true;
+  $("abaCriar").classList.add("ativa"); $("abaEntrar").classList.remove("ativa");
+  $("btnConta").textContent = "Criar conta e continuar"; $("senha").autocomplete = "new-password";
+});
+$("btnConta").addEventListener("click", acaoConta);
+$("senha").addEventListener("keydown", function(e){ if (e.key === "Enter") acaoConta(); });
+$("btnRecuperar").addEventListener("click", async function(){
+  var email = $("email").value.trim();
+  if (email.indexOf("@") <= 0) { msg("msgConta", "Digite seu e-mail acima primeiro.", "erro"); return; }
+  var res = await api("POST", "/auth/v1/recover", { email: email });
+  if (res.status >= 400 && res.status !== 429) msg("msgConta", erroAmigavel(res), "erro");
+  else msg("msgConta", "Se este e-mail tiver conta, o link de recuperação chega nele. "
+    + "Depois de trocar a senha, ative sua lista de novo aqui com a senha nova.", "ok");
+});
+$("btnAtivar").addEventListener("click", ativar);
+$("btnLimpar").addEventListener("click", function(){ $("lista").value = ""; $("lista").focus(); });
+$("btnColar").addEventListener("click", async function(){
+  try {
+    var texto = await navigator.clipboard.readText();
+    if (texto) { $("lista").value = texto.trim(); msg("msgLista", "Colado. Confira e toque em ativar.", "info"); }
+    else msg("msgLista", "A área de transferência está vazia. Copie o endereço da lista e tente de novo.", "erro");
+  } catch(e){
+    msg("msgLista", "O navegador não deixou colar sozinho. Toque no campo e cole manualmente.", "info");
+    $("lista").focus();
+  }
+});
+$("btnApagar").addEventListener("click", async function(){
+  if (!confirm("Apagar a lista guardada criptografada nesta conta? "
+      + "A lista que já está no seu aparelho continua lá.")) return;
+  var res = await api("DELETE", "/rest/v1/iptv_sync?user_id=eq." + encodeURIComponent(sessao.userId));
+  if (res.status >= 400) msg("msgLista", "Não consegui apagar agora. Tente de novo.", "erro");
+  else { $("secaoPronto").classList.add("oculto");
+         msg("msgLista", "Lista guardada na conta apagada.", "ok"); }
+});
+$("btnSair").addEventListener("click", function(){
+  sessao = null; senhaMemoria = "";
+  $("lista").value = ""; $("senha").value = "";
+  $("secaoLista").classList.add("oculto");
+  $("secaoPronto").classList.add("oculto");
+  $("secaoConta").classList.remove("oculto");
+  msg("msgConta", "Você saiu da conta neste navegador.", "ok");
+});
+</script>
+</body>
+</html>
