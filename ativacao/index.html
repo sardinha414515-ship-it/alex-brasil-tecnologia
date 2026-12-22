@@ -242,6 +242,7 @@ function mascaraEmail(email){
   var user = email.substring(0, at);
   return (user.length <= 2 ? user.substring(0,1) : user.substring(0,2)) + "•••@" + email.substring(at+1);
 }
+function decodeSeguro(s){ try { return decodeURIComponent(s); } catch(e){ return s; } }
 function hex(bytes){
   return Array.from(new Uint8Array(bytes)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
 }
@@ -262,6 +263,9 @@ async function api(metodo, caminho, corpo, prefer){
     opt.body = JSON.stringify(corpo);
   }
   var r;
+  var ctrl = window.AbortController ? new AbortController() : null;
+  if (ctrl) { opt.signal = ctrl.signal;
+    setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 20000); }
   try { r = await fetch(SUPABASE_URL + caminho, opt); }
   catch(e){ throw new Error("Sem internet agora. Confira a conexão e tente de novo."); }
   var texto = await r.text();
@@ -349,6 +353,11 @@ async function mostrarAssinatura(){
     if (res.status === 400) {
       res = await api("GET", "/rest/v1/iptv_subscriptions?select=status,current_period_end&user_id=eq."
         + encodeURIComponent(sessao.userId));
+    }
+    if (res.status === 401 || res.status === 403) {
+      $("assinaturaInfo").textContent =
+        "Sessão expirada: saia e entre de novo para conferir a assinatura.";
+      return;
     }
     var linha = (Array.isArray(res.dados) && res.dados.length) ? res.dados[0] : null;
     var el = $("assinaturaInfo");
@@ -443,8 +452,8 @@ function analisarTextoBaguncado(texto){
   for (var j = 0; j < urls.length; j++) {
     var u = urls[j];
     if (/\/get\.php/i.test(u) && /[?&]username=/i.test(u)) {
-      var user = decodeURIComponent((u.match(/[?&]username=([^&]*)/i) || [])[1] || "");
-      var pass = decodeURIComponent((u.match(/[?&]password=([^&]*)/i) || [])[1] || "");
+      var user = decodeSeguro((u.match(/[?&]username=([^&]*)/i) || [])[1] || "");
+      var pass = decodeSeguro((u.match(/[?&]password=([^&]*)/i) || [])[1] || "");
       var base = u.substring(0, u.toLowerCase().indexOf("/get.php"));
       var montado = xtreamUrl(base, user, pass);
       if (montado) return { tipo:"url", payload:montado, epg:epg,
