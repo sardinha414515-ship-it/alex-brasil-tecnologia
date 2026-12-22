@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falar com a Sofia por voz — Neuro Saúde Mental</title>
+<meta name="description" content="Converse por voz com a Sofia, assistente de acolhimento do Neuro com inteligência artificial. Gratuito, sem julgamento. Em crise, ligue 188 (CVV).">
+<style>
+  :root{--fundo:#071426;--fundo2:#0a1f3a;--cartao:#0e2a4a;--cartao2:#12355c;
+    --azul:#38bdf8;--verde:#2dd4bf;--dourado:#e8c476;--texto:#eef6ff;
+    --muted:#a9c4de;--borda:rgba(56,189,248,.35);--raio:20px;--perigo:#fb7185}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(700px 420px at 110% -10%,rgba(45,212,191,.28),transparent 60%),
+      radial-gradient(700px 420px at -10% 0%,rgba(56,189,248,.30),transparent 60%),
+      linear-gradient(180deg,var(--fundo2),var(--fundo) 45%);
+    color:var(--texto);min-height:100vh;padding-bottom:118px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px 24px}
+  header{display:flex;align-items:center;gap:12px;padding:20px 0 4px}
+  header img{width:54px;height:54px;border-radius:14px;object-fit:cover;border:1px solid var(--borda)}
+  header .nome{font-weight:800;font-size:19px;line-height:1.15}
+  header .sub{color:var(--muted);font-size:13.5px}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:18px 0 10px}
+  .destaque{background:linear-gradient(90deg,var(--azul),var(--verde));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  p{line-height:1.6;font-size:16.5px}
+  .muted{color:var(--muted);font-size:14.5px}
+  .cartao{background:linear-gradient(160deg,var(--cartao2),var(--cartao));
+    border:1px solid var(--borda);border-radius:var(--raio);padding:22px 18px;margin:16px 0;
+    box-shadow:0 16px 36px rgba(0,0,0,.35);text-align:center}
+  #status{font-weight:800;font-size:17px;min-height:26px;margin:4px 0 14px}
+  #status .ponto{display:inline-block;width:12px;height:12px;border-radius:50%;
+    background:var(--muted);margin-right:8px;vertical-align:baseline}
+  #status.ouvindo .ponto{background:var(--verde);animation:pulsa 1.1s infinite}
+  #status.falando .ponto{background:var(--azul);animation:pulsa .7s infinite}
+  #status.pensando .ponto{background:var(--dourado);animation:pulsa .5s infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+  #mic{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;
+    background:linear-gradient(135deg,var(--azul),var(--verde));color:#04263b;
+    font-size:54px;line-height:1;box-shadow:0 18px 44px rgba(56,189,248,.4)}
+  #mic:active{transform:scale(.97)}
+  #mic.ativo{box-shadow:0 0 0 10px rgba(45,212,191,.25),0 18px 44px rgba(45,212,191,.45)}
+  #micLabel{font-weight:900;font-size:18px;margin-top:14px}
+  #encerrar{display:none;margin:16px auto 0;background:transparent;color:var(--perigo);
+    border:1.5px solid var(--perigo);border-radius:999px;padding:12px 26px;
+    font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+  #transcricao{text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .fala{max-width:88%;padding:11px 15px;border-radius:16px;line-height:1.5;font-size:15.5px}
+  .fala.sofia{background:rgba(56,189,248,.16);border:1px solid var(--borda);align-self:flex-start}
+  .fala.voce{background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.4);align-self:flex-end}
+  .fala b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+  #alertaCrise{display:none;background:rgba(251,113,133,.14);border:1.5px solid var(--perigo);
+    border-radius:var(--raio);padding:18px;margin:16px 0;text-align:center}
+  #alertaCrise h2{margin:0 0 8px;font-size:21px}
+  .textoRow{display:flex;gap:10px;margin-top:16px}
+  .textoRow input{flex:1;padding:14px;border-radius:12px;border:1.5px solid var(--borda);
+    background:rgba(7,20,38,.75);color:var(--texto);font-size:16px;font-family:inherit;min-width:0}
+  .textoRow button{background:linear-gradient(90deg,var(--azul),var(--verde));color:#04263b;
+    border:0;border-radius:12px;padding:0 20px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+  .criseBar{position:fixed;left:0;right:0;bottom:0;background:rgba(7,20,38,.96);
+    border-top:1px solid var(--borda);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .criseBar .inner{max-width:560px;margin:0 auto}
+  .criseBar .rotulo{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:8px}
+  .criseBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .criseBtns a{display:block;text-align:center;text-decoration:none;font-weight:900;
+    font-size:17px;padding:15px 8px;border-radius:14px}
+  .cvv{background:var(--perigo);color:#2b0a12}
+  .samu{background:#fbbf24;color:#2b1d02}
+  a.voltar{color:var(--azul);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="Neuro">
+    <div>
+      <div class="nome">Neuro Saúde Mental</div>
+      <div class="sub">Acolhimento gratuito, sem julgamento 💙</div>
+    </div>
+  </header>
+
+  <h1>Falar com a <span class="destaque">Sofia por voz</span> 🎙️</h1>
+  <p>Oi, eu sou a <b>Sofia</b>, a assistente de acolhimento do Neuro. Toque no microfone e fale comigo — eu respondo falando, como numa ligação.</p>
+  <p class="muted">Sou uma assistente com inteligência artificial e <b>não substituo um psicólogo</b> ou médico. A conversa acontece só no seu aparelho: nada fica gravado nesta página.</p>
+
+  <div id="alertaCrise" role="alert">
+    <h2>🆘 Você não está sozinho(a). Sua vida importa.</h2>
+    <p>Se puder, ligue agora para o <b>CVV — 188</b> (gratuito, 24h, sigiloso) ou <b>SAMU — 192</b> se houver risco agora. Avise uma pessoa de confiança e fique perto de alguém. Eu continuo aqui com você. 💙</p>
+  </div>
+
+  <div class="cartao">
+    <div id="status"><span class="ponto"></span><span id="statusTxt">Pronta pra te ouvir</span></div>
+    <button id="mic" aria-label="Começar a conversar por voz">🎙️</button>
+    <div id="micLabel">Toque pra começar</div>
+    <button id="encerrar">⏹️ Encerrar conversa</button>
+    <div id="transcricao" aria-live="polite"></div>
+    <div class="textoRow">
+      <input id="texto" type="text" placeholder="Ou escreva aqui…" autocomplete="off">
+      <button id="enviar">Enviar</button>
+    </div>
+    <p class="muted" id="dica"></p>
+  </div>
+
+  <p class="muted">Prefere conversar no Telegram, com texto e áudios? <a class="voltar" href="https://t.me/Alex_bot414516_bot">Abrir o Neuro no Telegram</a></p>
+</div>
+
+<div class="criseBar">
+  <div class="inner">
+    <div class="rotulo">Em crise forte? Fale com uma pessoa agora — gratuito, 24h:</div>
+    <div class="criseBtns">
+      <a class="cvv" href="tel:188">📞 Ligar CVV 188</a>
+      <a class="samu" href="tel:192">🚑 SAMU 192</a>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const statusEl=$("status"), statusTxt=$("statusTxt"), mic=$("mic"), micLabel=$("micLabel"),
+      encerrar=$("encerrar"), transcricao=$("transcricao"), dica=$("dica");
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let ligacao=false, ouvindo=false, falando=false, rec=null, errosSeguidos=0;
+let audioAtual=null, ultimaFalaSofia="", fimFalaEm=0, ultimaFalaUsuario="", ultimaFalaUsuarioEm=0;
+let falaSeq=0; // invalida callbacks de falas canceladas
+
+/* Falas pré-gravadas na voz da Sofia (sofia-audio/<id>.mp3).
+   Texto exibido = texto do áudio (números por extenso viram dígitos na tela). */
+const FALAS = {
+ "saudacao": "Oi, eu sou a Sofia, a assistente de acolhimento do Neuro. Que bom que você veio. Como você está se sentindo agora?",
+ "oi": "Oi, que bom te ver por aqui. Eu sou a Sofia, estou aqui pra te ouvir sem julgamento. Como você está se sentindo agora, de verdade?",
+ "crise": "Obrigada por me contar, isso é muito importante e eu levo a sério. Você não está sozinho e sua vida importa. Por favor, ligue agora para o CVV, no cento e oitenta e oito. É gratuito, sigiloso e funciona vinte e quatro horas. Se houver risco agora, ligue cento e noventa e dois, o SAMU. Se puder, avise uma pessoa de confiança e fique perto de alguém. Eu continuo aqui com você. Você consegue ligar para o cento e oitenta e oito agora?",
+ "ajuda": "Estou aqui, você fez bem em pedir ajuda. Me conta o que está acontecendo agora. E lembra: se for uma crise forte, você pode ligar para o CVV no cento e oitenta e oito, gratuito e sigiloso, ou tocar nos botões aqui embaixo da tela. Eu fico com você enquanto isso.",
+ "respiracao": "Vamos respirar juntos, devagar. Inspire pelo nariz contando até quatro. Segure o ar contando até quatro. Agora solte devagar pela boca, contando até seis. Repita esse ciclo quatro vezes, no seu ritmo. Se sentir tontura, pare e respire normal. Quando terminar, me conta como seu corpo está.",
+ "encerramento": "Tudo bem, obrigada por conversar comigo. Cuide-se, e volte sempre que precisar, aqui ou no Neuro no Telegram. Se apertar forte, o CVV é cento e oitenta e oito, gratuito e vinte e quatro horas. Até logo.",
+ "identidade": "Boa pergunta, e eu respondo com transparência: eu sou a Sofia, uma assistente de acolhimento com inteligência artificial do Neuro. Não sou psicóloga nem humana, e não substituo um profissional. Estou aqui pra te ouvir, acolher e ajudar com psicoeducação, a qualquer hora.",
+ "remedio": "Sobre remédio, eu não posso indicar, trocar ou mandar parar nenhuma medicação, tá? Isso só quem te acompanha pode decidir com você. Se algo está te fazendo mal, vale falar com seu médico ou farmacêutico antes de mudar qualquer coisa. Quer me contar o que está te preocupando nisso?",
+ "diagnostico": "Eu não posso dar diagnóstico, porque isso precisa de um profissional te avaliando de verdade. O que eu posso é te acolher, te ajudar a entender o que sente e pensar nos próximos passos. Se isso está te atrapalhando no dia a dia, procurar um psicólogo ou médico é um cuidado importante. Como isso tem afetado você?",
+ "ansiedade1": "Sinto muito que a ansiedade esteja apertando, isso cansa demais. Vamos aterrar um pouquinho? Olhe ao redor e me diga cinco coisas que você consegue ver agora. Depois, quatro coisas que consegue tocar. Isso ajuda o corpo a entender que, neste momento, você está seguro. Quer tentar comigo, ou prefere só desabafar primeiro?",
+ "ansiedade2": "Respira comigo um instante, bem devagar. Solte os ombros, afrouxe a mandíbula e solte o ar mais longo do que puxou. A ansiedade faz o corpo achar que há perigo agora, mas você está aqui, comigo, em segurança. O que está passando pela sua cabeça neste momento?",
+ "ansiedade3": "Eu sei que essa sensação aperta o peito e acelera tudo. Vamos por partes, sem pressa. Qual é a preocupação que está mais alta agora? Às vezes colocar em palavras já diminui um pouco o tamanho dela.",
+ "tristeza1": "Sinto muito que você esteja se sentindo assim, de verdade. Você não está sozinho agora, eu estou aqui. Não precisa explicar tudo de uma vez. Me conta: esse sentimento veio hoje ou já vem de alguns dias? E você conseguiu comer e descansar um pouco?",
+ "tristeza2": "Obrigada por confiar em mim pra contar isso. Dias assim pesam, e você não precisa fingir que está tudo bem aqui comigo. Quer me falar o que aconteceu, ou prefere que eu só fique aqui com você um pouquinho?",
+ "solidao1": "Você não está sozinho agora, eu estou aqui com você. Sentir-se sozinho mesmo cercado de gente é mais comum do que parece, e não é culpa sua. Como tem sido esse sentimento pra você?",
+ "solidao2": "Eu fico aqui, sem pressa. Às vezes o que a gente mais precisa é alguém que escute de verdade. Me conta como foi o seu dia, do começo, do seu jeito.",
+ "sono1": "Noite mal dormida deixa tudo mais pesado no dia seguinte, eu sei. Pra agora, tenta diminuir a luz, deixar o celular um pouco de lado e respirar bem devagar, soltando o ar mais longo do que puxa. Se a cabeça não para, me conta o que está girando nela. A gente organiza junto, sem pressa.",
+ "sono2": "Dormir mal mexe com tudo, né? Se o sono não vem, não briga com a cama: levanta, toma uma água, luz baixa, e volta quando bater o cansaço. E me conta: o que costuma te acordar ou não deixar você pegar no sono?",
+ "estresse1": "Parece que você está carregando coisa demais, e isso esgota qualquer pessoa. Vamos separar: o que é urgente de verdade hoje, e o que pode esperar até amanhã? Às vezes só nomear isso já alivia um pouco. Me conta o que está mais pesado.",
+ "estresse2": "Solte os ombros e respira fundo uma vez, bem devagar, comigo. Você não precisa resolver tudo hoje. Qual é a menor coisinha que, se você fizesse agora, já aliviaria um pouco esse peso?",
+ "raiva1": "Raiva também é um sentimento válido, e que bom que você veio falar em vez de guardar tudo. Respira fundo comigo uma vez, soltando o ar devagar. Agora me conta: o que aconteceu que te deixou assim?",
+ "bem1": "Que bom ouvir isso, fico feliz de verdade. Guardar esses momentos bons também é cuidado. O que você acha que ajudou hoje? Se quiser, a gente pode pensar num passo pequeno pra amanhã também.",
+ "bem2": "Adorei saber disso. Você merece dias assim. Me conta mais: qual foi a melhor parte?",
+ "generica1": "Estou aqui te ouvindo, sem pressa e sem julgamento. Me conta um pouco mais do que está pesando agora?",
+ "generica2": "Obrigada por me contar isso. Faz sentido você se sentir assim. O que tem sido mais difícil hoje?",
+ "generica3": "Eu fico aqui com você. Quer me falar o que aconteceu, do seu jeito, sem pressa?",
+ "generica4": "Ouvir você importa pra mim. Nesse momento, o que você mais precisaria: desabafar, acalmar o corpo ou organizar os pensamentos?",
+ "generica5": "Você não precisa dar conta de tudo sozinho. Vamos por partes: qual é a parte que mais aperta agora?",
+ "generica6": "Entendi. E como isso tem mexido com você por dentro, no corpo e nos pensamentos?"
+};
+function textoTela(id){
+  return FALAS[id]
+    .replace(/cento e oitenta e oito/g,"188")
+    .replace(/cento e noventa e dois/g,"192");
+}
+
+function setStatus(classe, txt){ statusEl.className=classe; statusTxt.textContent=txt; }
+function addFala(quem, texto){
+  const d=document.createElement("div");
+  d.className="fala "+(quem==="Sofia"?"sofia":"voce");
+  const b=document.createElement("b"); b.textContent=quem;
+  d.appendChild(b); d.appendChild(document.createTextNode(texto));
+  transcricao.appendChild(d);
+  while(transcricao.children.length>6) transcricao.removeChild(transcricao.firstChild);
+  d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ---- Voz de reserva (só p/ fala sem áudio gravado) ---- */
+let avisouSemVoz=false;
+function melhorVoz(){
+  if(!("speechSynthesis" in window)) return null;
+  const vs=speechSynthesis.getVoices();
+  const pt=vs.filter(v=>/^pt([-_]|$)/i.test(v.lang));
+  if(!pt.length) return null;
+  const preferidas=[/google português do brasil/i,/microsoft francisca/i,
+    /microsoft maria/i,/luciana/i,/camila/i,/fernanda/i,/vitória|vitoria/i,
+    /francisca/i,/maria/i,/female|feminina/i];
+  for(const p of preferidas){
+    const v=pt.find(v=>p.test(v.name)&&/pt[-_]BR/i.test(v.lang))||pt.find(v=>p.test(v.name));
+    if(v) return v;
+  }
+  return pt.find(v=>/pt[-_]BR/i.test(v.lang))||pt[0];
+}
+function falarTTS(texto, fim){
+  if(!("speechSynthesis" in window)){ fim(); return; }
+  const v=melhorVoz();
+  if(!v && !avisouSemVoz){
+    avisouSemVoz=true;
+    dica.textContent="Seu aparelho não tem voz em português instalada, então algumas respostas vão só por texto aqui na tela. 💙";
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texto);
+  u.lang="pt-BR"; u.rate=0.95; u.pitch=1.05;
+  if(v) u.voice=v;
+  u.onend=fim; u.onerror=fim;
+  speechSynthesis.speak(u);
+  /* Trava de segurança generosa: NUNCA reabre o mic com ela ainda falando
+     (a trava curta antiga era a causa do eco/repetição). */
+  setTimeout(()=>{ if(!speechSynthesis.speaking && !speechSynthesis.pending) fim(); },
+             Math.max(20000, texto.length*220));
+}
+
+/* ---- Falar: áudio gravado da Sofia; TTS só como reserva ---- */
+function pararFala(){
+  falaSeq++;
+  if(audioAtual){ try{audioAtual.pause();}catch(e){} audioAtual=null; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  falando=false; fimFalaEm=Date.now();
+}
+function pararMic(){
+  if(rec){ try{rec.onend=null; rec.onerror=null; rec.onresult=null; rec.abort();}catch(e){} rec=null; }
+  ouvindo=false; mic.classList.remove("ativo");
+}
+function falar(id, depois){
+  const texto=textoTela(id);
+  ultimaFalaSofia=texto;
+  addFala("Sofia", texto);
+  pararMic();                       // mic NUNCA aberto enquanto ela fala
+  const seq=++falaSeq;
+  falando=true; setStatus("falando","Sofia falando…");
+  let feito=false;
+  const fim=()=>{
+    if(feito||seq!==falaSeq) return; feito=true;
+    falando=false; audioAtual=null; fimFalaEm=Date.now();
+    if(depois) depois();
+  };
+  const a=new Audio("sofia-audio/"+id+".mp3");
+  audioAtual=a;
+  a.onended=fim;
+  a.onerror=()=>{ if(seq===falaSeq) falarTTS(texto, fim); };
+  const p=a.play();
+  if(p&&p.catch) p.catch(()=>{ if(seq===falaSeq&&!feito) falarTTS(texto, fim); });
+}
+function ouvirDepoisDePausa(){
+  /* Espera o som da Sofia sumir do ambiente antes de reabrir o mic. */
+  const espera=Math.max(0, 800-(Date.now()-fimFalaEm));
+  setTimeout(()=>{ if(ligacao&&!falando) ouvir(); }, espera);
+}
+
+/* ---- Anti-eco: ignora o que parece ser a própria Sofia ---- */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function pareceEco(t){
+  const u=norm(t), s=norm(ultimaFalaSofia);
+  if(!u||!s) return false;
+  if(s.includes(u)&&u.length>=12) return true;
+  const palavrasU=new Set(u.split(" ").filter(w=>w.length>2));
+  if(palavrasU.size<3) return false;
+  const palavrasS=new Set(s.split(" "));
+  let iguais=0; palavrasU.forEach(w=>{ if(palavrasS.has(w)) iguais++; });
+  return iguais/palavrasU.size>=0.55;
+}
+function falaUtil(t){
+  const limpa=t.trim();
+  if(limpa.length<3) return /^(oi|olá|ola)$/i.test(limpa);
+  return true;
+}
+
+function ouvir(){
+  if(!ligacao||falando||ouvindo) return;
+  if("speechSynthesis" in window&&(speechSynthesis.speaking||speechSynthesis.pending)) return;
+  if(!SR){ setStatus("","Escreva pra mim aqui embaixo 💙"); return; }
+  try{
+    rec=new SR(); rec.lang="pt-BR"; rec.interimResults=true; rec.continuous=false;
+    let finalTxt="";
+    rec.onstart=()=>{ ouvindo=true; mic.classList.add("ativo"); setStatus("ouvindo","Ouvindo você… pode falar"); };
+    rec.onresult=e=>{
+      for(const r of e.results){ if(r.isFinal) finalTxt+=r[0].transcript; }
+    };
+    rec.onerror=e=>{
+      ouvindo=false; mic.classList.remove("ativo");
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+        dica.textContent="O microfone foi bloqueado neste navegador. Você pode escrever aqui embaixo, eu respondo falando. 💙";
+        setStatus("","Microfone bloqueado — escreva pra mim");
+        ligacao=false; micLabel.textContent="Toque pra tentar de novo"; encerrar.style.display="none";
+      }
+    };
+    rec.onend=()=>{
+      ouvindo=false; mic.classList.remove("ativo"); rec=null;
+      if(!ligacao||falando) return;
+      const t=finalTxt.trim();
+      const repetida = norm(t)===norm(ultimaFalaUsuario) && Date.now()-ultimaFalaUsuarioEm<10000;
+      if(t&&falaUtil(t)&&!pareceEco(t)&&!repetida){
+        errosSeguidos=0; responder(t);
+      } else if(ligacao&&++errosSeguidos<5){
+        setTimeout(()=>{ if(ligacao&&!falando) ouvir(); }, 500);
+      } else if(ligacao){
+        setStatus("","Não consegui ouvir. Toque no microfone ou escreva. 💙");
+      }
+    };
+    rec.start();
+  }catch(e){ setStatus("","Escreva pra mim aqui embaixo 💙"); }
+}
+function responder(textoUsuario){
+  ultimaFalaUsuario=textoUsuario; ultimaFalaUsuarioEm=Date.now();
+  addFala("Você", textoUsuario);
+  setStatus("pensando","Sofia pensando…");
+  const r=cerebro(textoUsuario);
+  if(r.crise) $("alertaCrise").style.display="block";
+  setTimeout(()=>falar(r.id, ()=>{ if(ligacao) ouvirDepoisDePausa(); }), 250);
+}
+mic.onclick=()=>{
+  if(falando){ pararFala(); if(ligacao) ouvirDepoisDePausa(); return; }
+  if(ouvindo){ pararMic(); setStatus("","Pausado. Toque pra falar de novo 💙"); return; }
+  if(!ligacao){
+    ligacao=true; errosSeguidos=0;
+    micLabel.textContent="Conversando… toque pra pausar a Sofia";
+    encerrar.style.display="inline-block";
+    if(!SR) dica.textContent="Este navegador não ouve por voz (comum no iPhone). Escreva aqui embaixo que eu respondo falando. 💙";
+    falar("saudacao", ()=>ouvirDepoisDePausa());
+  } else ouvir();
+};
+encerrar.onclick=()=>{
+  ligacao=false;
+  pararMic();
+  mic.classList.remove("ativo"); encerrar.style.display="none";
+  micLabel.textContent="Toque pra começar de novo";
+  setStatus("","Conversa encerrada. Cuide-se 💙");
+  falar("encerramento", null);
+};
+function enviarTexto(){
+  const t=$("texto").value.trim(); if(!t) return;
+  $("texto").value="";
+  pararFala();
+  if(!ligacao){ ligacao=true; encerrar.style.display="inline-block"; micLabel.textContent="Conversando…"; }
+  responder(t);
+}
+$("enviar").onclick=enviarTexto;
+$("texto").addEventListener("keydown",e=>{ if(e.key==="Enter") enviarTexto(); });
+if("speechSynthesis" in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+}
+new Audio("sofia-audio/saudacao.mp3").preload="auto";
+
+/* ---- Cérebro local de acolhimento (resposta imediata, sem backend) ---- */
+const tem=(t,lista)=>lista.some(w=>t.includes(w));
+const usadasRecentes=[];
+function escolher(ids){
+  const livres=ids.filter(id=>!usadasRecentes.includes(id));
+  const pool=livres.length?livres:ids;
+  const id=pool[Math.floor(Math.random()*pool.length)];
+  usadasRecentes.push(id);
+  while(usadasRecentes.length>3) usadasRecentes.shift();
+  return id;
+}
+function cerebro(bruto){
+  const t=norm(bruto);
+  if(tem(t,["suicid","me matar","quero morrer","acabar com tudo","me machucar","automutila","tirar minha vida","nao quero viver","me cortar","overdose"]))
+    return {crise:true, id:"crise"};
+  if(tem(t,["remedio","medicamento","antidepressivo","dose","parar de tomar"]))
+    return {id:"remedio"};
+  if(tem(t,["diagnostico","o que eu tenho","tenho depressao","tenho ansiedade","sou bipolar"]))
+    return {id:"diagnostico"};
+  if(tem(t,["respirar","respiracao","acalmar","panico","crise de ansiedade","coracao acelerado","falta de ar"]))
+    return {id:"respiracao"};
+  if(tem(t,["ansios","ansiedade","preocupad","medo","nervos","tensao"]))
+    return {id:escolher(["ansiedade1","ansiedade2","ansiedade3"])};
+  if(tem(t,["sozinh","solidao","ninguem"]))
+    return {id:escolher(["solidao1","solidao2"])};
+  if(tem(t,["triste","chorando","chorar","deprimid","sem vontade","vazio"]))
+    return {id:escolher(["tristeza1","tristeza2"])};
+  if(tem(t,["dormir","sono","insonia","acordado","madrugada","cansad","exausto","exaustao"]))
+    return {id:escolher(["sono1","sono2"])};
+  if(tem(t,["estress","trabalho","pressao","sobrecarregad","nao aguento","esgotad"]))
+    return {id:escolher(["estresse1","estresse2"])};
+  if(tem(t,["raiva","irritad","odio","briguei","briga"]))
+    return {id:"raiva1"};
+  if(tem(t,["nao estou bem","nao to bem","nao estou nada bem"]))
+    return {id:escolher(["tristeza1","tristeza2"])};
+  if(tem(t,["estou bem","to bem","tô bem","melhor","feliz","consegui","obrigad","valeu","ajudou"]))
+    return {id:escolher(["bem1","bem2"])};
+  if(/^(oi|ola|eai|hey|bom dia|boa tarde|boa noite)\b/.test(t))
+    return {id:"oi"};
+  if(tem(t,["tchau","vou sair","preciso ir","ate mais"]))
+    return {id:"encerramento"};
+  if(tem(t,["quem e voce","voce e real","psicolog","humana","robo"]))
+    return {id:"identidade"};
+  if(tem(t,["ajuda","socorro","preciso de ajuda"]))
+    return {id:"ajuda"};
+  return {id:escolher(["generica1","generica2","generica3","generica4","generica5","generica6"])};
+}
+</script>
+</body>
+</html>
